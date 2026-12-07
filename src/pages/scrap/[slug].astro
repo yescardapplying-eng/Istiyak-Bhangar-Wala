@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { SCRAP_MATERIALS, type ScrapMaterial } from '@/data/materials';
+import { VERIFIED_LOCATIONS } from '@/data/locations';
+
+export function getStaticPaths() {
+  return SCRAP_MATERIALS.map((material) => ({
+    params: { slug: material.slug },
+    props: { material },
+  }));
+}
+
+interface Props {
+  material: ScrapMaterial;
+}
+
+const { material } = Astro.props;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'What We Buy', href: '/what-we-buy/' },
+  { label: material.title },
+];
+
+const relatedMaterials = SCRAP_MATERIALS.filter((m) =>
+  material.relatedSlugs.includes(m.slug)
+);
+const coveredAreas = VERIFIED_LOCATIONS.slice(0, 6);
+---
+
+<BaseLayout
+  title={material.seoTitle}
+  description={material.seoDescription}
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container page-hero--split">
+      <div data-reveal>
+        <span class="eyebrow">{material.category}</span>
+        <h1>{material.title}</h1>
+        <p>{material.intro}</p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Ask Price
+          </a>
+          <a
+            href={whatsappLink(WHATSAPP_MESSAGES.material(material.title))}
+            class="btn btn--whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" data-reveal="scale">
+        <VisualMedia
+          imageKey={material.imageKey}
+          alt={material.imageAlt}
+          label={material.title}
+          widths={[480, 820]}
+          sizes="(max-width: 860px) 100vw, 48vw"
+          priority={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container grid grid-2">
+      <article class="card" style="padding:26px;" data-reveal>
+        <h2>Accepted Household Items</h2>
+        <ul style="margin-bottom:0;">
+          {material.householdTypes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card" style="padding:26px;--reveal-delay:70ms" data-reveal>
+        <h2>Material Condition Guidance</h2>
+        <p>{material.conditionGuide}</p>
+        <p style="margin-bottom:0;">
+          <strong>Local Collection:</strong> {material.collectionInfo}
+        </p>
+      </article>
+
+      <article class="card" style="padding:26px;" data-reveal>
+        <h2>Price Affecting Factors</h2>
+        <ul style="margin-bottom:0;">
+          {material.priceFactors.map((factor) => (
+            <li>{factor}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card" style="padding:26px;--reveal-delay:70ms" data-reveal>
+        <h2>How To Prepare Scrap</h2>
+        <ul style="margin-bottom:0;">
+          {material.preparationTips.map((tip) => (
+            <li>{tip}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid grid-2">
+      <div data-reveal>
+        <h2>Related Scrap Materials</h2>
+        <ul class="pill-list">
+          {relatedMaterials.map((rel) => (
+            <li>
+              <a href={`/scrap/${rel.slug}/`} class="pill-link">{rel.title}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/scrap-prices/" class="pill-link">Scrap Prices</a>
+          </li>
+        </ul>
+      </div>
+
+      <div data-reveal style="--reveal-delay:80ms">
+        <h2>Covered Local Areas</h2>
+        <ul class="pill-list">
+          {coveredAreas.map((loc) => (
+            <li>
+              <a href={`/service-areas/${loc.slug}/`} class="pill-link">{loc.name}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/service-areas/" class="pill-link">View Areas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={material.faqs} idPrefix={`mat-${material.slug}`} surface="offwhite" />
+  <FinalCTA
+    heading={`Sell ${material.title}?`}
+    whatsappText={WHATSAPP_MESSAGES.material(material.title)}
+  />
+</BaseLayout>

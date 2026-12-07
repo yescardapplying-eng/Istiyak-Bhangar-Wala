@@ -1,0 +1,37 @@
+---
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  whatsappText?: string;
+}
+
+const {
+  heading = 'Ready To Sell Scrap?',
+  description = 'Call +91 90291 13843 or message on WhatsApp to ask about residential scrap buying prices and collection near Sandhurst Road and Byculla.',
+  whatsappText = WHATSAPP_MESSAGES.general,
+} = Astro.props;
+---
+
+<section class="section section--white">
+  <div class="container">
+    <div class="final-cta-box" data-reveal="scale">
+      <div>
+        <h2>{heading}</h2>
+        <p>{description}</p>
+      </div>
+      <div class="btn-group">
+        <a href={SITE.phoneHref} class="btn btn--white">
+          <Icon name="phone" size={18} />
+          Call Now
+        </a>
+        <a href={whatsappLink(whatsappText)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={18} />
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

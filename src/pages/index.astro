@@ -1,0 +1,608 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import GoogleMapSection from '@/components/GoogleMapSection.astro';
+import ReviewsCarousel from '@/components/ReviewsCarousel.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { HOMEPAGE_FAQS } from '@/data/faqs';
+import { SCRAP_MATERIALS } from '@/data/materials';
+import { RESIDENTIAL_SERVICES } from '@/data/services';
+import { VERIFIED_LOCATIONS } from '@/data/locations';
+import { ALL_BLOGS } from '@/data/blogs';
+
+const featuredMaterialSlugs = [
+  'copper',
+  'brass',
+  'iron',
+  'aluminium',
+  'steel',
+  'newspaper',
+  'cardboard',
+  'plastic',
+  'ac',
+];
+const featuredMaterials = SCRAP_MATERIALS.filter((m) => featuredMaterialSlugs.includes(m.slug));
+
+const priceListMaterials = SCRAP_MATERIALS.filter((m) =>
+  [
+    'copper',
+    'brass',
+    'aluminium',
+    'iron',
+    'stainless-steel',
+    'newspaper',
+    'cardboard',
+    'plastic',
+    'ac',
+    'refrigerator',
+    'washing-machine',
+    'electrical-wire',
+  ].includes(m.slug)
+);
+
+const featuredLocations = VERIFIED_LOCATIONS.slice(0, 6);
+const featuredBlogs = ALL_BLOGS.slice(0, 6);
+
+const highlights = [
+  {
+    icon: 'home' as const,
+    title: 'Residential Scrap Buying',
+    text: 'Focused exclusively on flats, apartments, homes and cooperative housing societies—no industrial waste.',
+  },
+  {
+    icon: 'map-pin' as const,
+    title: 'Local Mumbai Coverage',
+    text: 'Serving verified neighbourhoods within a 5-kilometre radius of 2 Taki, Sandhurst Road and Byculla.',
+  },
+  {
+    icon: 'scale' as const,
+    title: 'Clear Scrap Enquiries',
+    text: 'Call +91 90291 13843 or share photos on WhatsApp for straightforward material rate guidance.',
+  },
+  {
+    icon: 'phone' as const,
+    title: 'Direct Owner Contact',
+    text: 'Speak directly by phone or WhatsApp without waiting on website forms or third-party brokers.',
+  },
+  {
+    icon: 'shield' as const,
+    title: 'Honest Material Inspection',
+    text: 'Metals, paper, plastics and old appliances are checked and weighed clearly by material category.',
+  },
+  {
+    icon: 'truck' as const,
+    title: 'Coordinated Home Pickup',
+    text: 'Arrange residential scrap collection at a mutually confirmed time respecting society and lane access.',
+  },
+];
+
+const processSteps = [
+  {
+    step: '01',
+    icon: 'phone' as const,
+    title: 'Contact Us',
+    text: 'Call +91 90291 13843 or tap WhatsApp Us to connect directly with Istiyak Bhangar Wala.',
+  },
+  {
+    step: '02',
+    icon: 'recycle' as const,
+    title: 'Share Scrap Details',
+    text: 'Tell us your Mumbai locality, scrap items, floor access or send quick daylight photos on WhatsApp.',
+  },
+  {
+    step: '03',
+    icon: 'scale' as const,
+    title: 'Confirm Scrap Price',
+    text: 'Get transparent buying rate guidance based on material type, condition and prevailing local rates.',
+  },
+  {
+    step: '04',
+    icon: 'truck' as const,
+    title: 'Arrange Scrap Collection',
+    text: 'Confirm a convenient residential pickup time for inspection, weighing and smooth handover.',
+  },
+];
+
+const whyChooseUs = [
+  {
+    icon: 'map-pin' as const,
+    title: 'Local Byculla Accessibility',
+    text: 'Operating near 2 Taki, Sandhurst Road keeps residential enquiries close, practical and responsive.',
+  },
+  {
+    icon: 'recycle' as const,
+    title: 'Wide Residential Categories',
+    text: 'Sell household copper, brass, iron, steel, newspapers, cartons, plastics and old appliances together.',
+  },
+  {
+    icon: 'scale' as const,
+    title: 'Direct Price Enquiries',
+    text: 'No misleading online rate promises—ask current buying prices directly before scheduling collection.',
+  },
+  {
+    icon: 'phone' as const,
+    title: 'Simple Direct Communication',
+    text: 'Quick phone calls and WhatsApp messages with zero complicated forms or account signups.',
+  },
+  {
+    icon: 'home' as const,
+    title: 'Society Pickup Coordination',
+    text: 'Familiar with South-Central Mumbai flat layouts, walk-up stairs and housing society gate guidelines.',
+  },
+];
+---
+
+<BaseLayout
+  title="Scrap Dealer in Byculla | Istiyak Bhangar Wala"
+  description="Sell household scrap, metal and old appliances to Istiyak Bhangar Wala near 2 Taki, Sandhurst Road, Byculla. Call +91 90291 13843 for prices."
+>
+  <!-- Section 2: Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div data-reveal>
+        <div class="hero-location">
+          <Icon name="map-pin" size={16} />
+          <span>Near 2 Taki, Sandhurst Road, Byculla</span>
+        </div>
+        <h1>Sell Your Old Scrap</h1>
+        <p style="font-size:1.08rem;color:var(--color-charcoal);margin-bottom:14px;">
+          Istiyak Bhangar Wala is your local residential scrap buyer serving Sandhurst Road, Byculla and covered Mumbai neighbourhoods within a 5 km radius.
+        </p>
+        <p style="margin-bottom:24px;">
+          Sell household metal scrap, copper, brass, iron, aluminium, newspapers, cardboard, plastic and old domestic appliances directly from flats, homes and cooperative housing societies.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+        <p style="margin-top:14px;margin-bottom:0;font-size:0.9rem;">
+          Direct Phone & WhatsApp: <strong><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></strong>
+        </p>
+      </div>
+
+      <div class="hero-media" data-reveal="scale" style="--reveal-delay:120ms">
+        <VisualMedia
+          imageKey="hero-residential-scrap"
+          alt="Residential scrap collector with digital weighing scale, tied newspapers, copper wire, brass taps, steel utensils and old AC outside a Mumbai housing society"
+          widths={[480, 820, 1200]}
+          sizes="(max-width: 900px) 100vw, 50vw"
+          priority={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Business Highlights -->
+  <section class="section section--white" aria-labelledby="highlights-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Trusted Local Service</span>
+        <h2 id="highlights-heading">Local Residential Scrap Buyer</h2>
+        <p>
+          Straightforward residential scrap buying tailored for Mumbai homes, tenants and housing societies within 5 km of Sandhurst Road and Byculla.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {highlights.map((item, idx) => (
+          <article class="card" style={`padding:24px;--reveal-delay:${idx * 55}ms`} data-reveal>
+            <div class="icon-box">
+              <Icon name={item.icon} size={24} />
+            </div>
+            <h3 class="card__title">{item.title}</h3>
+            <p class="card__text" style="margin-bottom:0;">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: What We Buy -->
+  <section class="section section--offwhite" aria-labelledby="what-we-buy-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Accepted Materials</span>
+        <h2 id="what-we-buy-heading">What We Buy</h2>
+        <p>
+          We buy common household metals, dry paper, domestic plastics and old residential appliances. Tap Ask Price or explore each material guide.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {featuredMaterials.map((item, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 60}ms`}>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={item.imageKey}
+                alt={item.imageAlt}
+                label={item.title}
+              />
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href={`/scrap/${item.slug}/`} style="color:inherit;">{item.title}</a>
+              </h3>
+              <p class="card__text">{item.shortDesc}</p>
+              <div class="card__actions">
+                <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+                  <Icon name="phone" size={15} />
+                  Ask Price
+                </a>
+                <a href={`/scrap/${item.slug}/`} class="btn btn--outline btn--sm">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:32px;" data-reveal>
+        <a href="/what-we-buy/" class="btn btn--primary">
+          Learn More
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Scrap Prices -->
+  <section class="section section--white" aria-labelledby="scrap-prices-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Current Rate Enquiry</span>
+        <h2 id="scrap-prices-heading">Get Your Scrap Price</h2>
+        <p>
+          Final buying prices depend on material type, quality, condition, net weight and prevailing local buying rates. Call directly or ask on WhatsApp for today’s price.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {priceListMaterials.map((item, idx) => (
+          <article class="card" style={`padding:20px;--reveal-delay:${(idx % 3) * 45}ms`} data-reveal>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:1.08rem;">
+                <a href={`/scrap/${item.slug}/`} style="color:var(--color-charcoal);">{item.title}</a>
+              </h3>
+              <span
+                style="font-size:0.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--color-green-tint);color:var(--color-green);white-space:nowrap;"
+              >
+                {item.category}
+              </span>
+            </div>
+            <p style="font-size:0.9rem;margin-bottom:14px;flex:1;">{item.shortDesc}</p>
+            <div class="card__actions">
+              <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+                <Icon name="phone" size={15} />
+                Ask Price
+              </a>
+              <a
+                href={whatsappLink(WHATSAPP_MESSAGES.material(item.title))}
+                class="btn btn--whatsapp btn--sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="whatsapp" size={15} />
+                WhatsApp Us
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:32px;" data-reveal>
+        <a href="/scrap-prices/" class="btn btn--outline">
+          View Details
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Residential Services -->
+  <section class="section section--offwhite" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Household Solutions</span>
+        <h2 id="services-heading">Our Residential Scrap Services</h2>
+        <p>
+          Dedicated residential scrap collection and evaluation services designed for Mumbai apartments, flats and housing societies—never industrial waste.
+        </p>
+      </div>
+
+      <div class="grid grid-4">
+        {RESIDENTIAL_SERVICES.map((srv, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 4) * 55}ms`}>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={srv.imageKey}
+                alt={srv.imageAlt}
+                label={srv.title}
+                iconName="home"
+              />
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href={`/services/${srv.slug}/`} style="color:inherit;">{srv.title}</a>
+              </h3>
+              <p class="card__text">{srv.shortDesc}</p>
+              <div class="card__actions">
+                <a href={`/services/${srv.slug}/`} class="btn btn--outline btn--sm">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: How It Works -->
+  <section class="section section--white" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Simple Process</span>
+        <h2 id="process-heading">Scrap Pickup Made Easy</h2>
+        <p>
+          Contact us directly by phone or WhatsApp—no online forms needed. Discuss your material and coordinate collection subject to confirmation.
+        </p>
+      </div>
+
+      <div class="grid grid-4">
+        {processSteps.map((step, idx) => (
+          <article class="card" style={`padding:24px;--reveal-delay:${idx * 75}ms`} data-reveal>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <div class="icon-box" style="margin-bottom:0;">
+                <Icon name={step.icon} size={22} />
+              </div>
+              <span style="font-family:var(--font-heading);font-weight:700;font-size:1.3rem;color:var(--color-green-border);">
+                {step.step}
+              </span>
+            </div>
+            <h3 class="card__title">{step.title}</h3>
+            <p class="card__text" style="margin-bottom:0;">{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: About Our Business -->
+  <section class="section section--offwhite" aria-labelledby="about-heading">
+    <div class="container hero-grid">
+      <div class="hero-media" data-reveal="scale">
+        <VisualMedia
+          imageKey="about-scrap-collection"
+          alt="Illustrative residential scrap sorting and digital scale weighing outside a sunlit Mumbai housing apartment gate"
+          widths={[480, 820]}
+          sizes="(max-width: 900px) 100vw, 48vw"
+        />
+      </div>
+      <div data-reveal>
+        <span class="eyebrow">Local Business</span>
+        <h2 id="about-heading">About Istiyak Bhangar Wala</h2>
+        <p>
+          Istiyak Bhangar Wala is a local residential scrap buyer operating near 2 Taki, Sandhurst Road, Byculla, Mumbai. We focus strictly on helping homeowners, tenants, flats and residential housing societies sell household scrap responsibly.
+        </p>
+        <p>
+          Whether you are clearing monthly newspapers, upgrading brass and steel kitchenware, replacing an old AC or fridge, or sorting mixed household bhangar before shifting flats, you speak directly with us by phone or WhatsApp for honest inspection and clear weighing.
+        </p>
+        <div class="btn-group" style="margin-top:20px;">
+          <a href="/about-us/" class="btn btn--primary">
+            Learn More
+          </a>
+          <a href={SITE.phoneHref} class="btn btn--outline">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Why Choose Us -->
+  <section class="section section--white" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Key Advantages</span>
+        <h2 id="why-heading">Why Choose Us</h2>
+        <p>
+          Practical benefits of working with a dedicated local residential scrap buyer in South-Central Mumbai.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {whyChooseUs.map((item, idx) => (
+          <article class="card" style={`padding:24px;--reveal-delay:${idx * 55}ms`} data-reveal>
+            <div class="icon-box">
+              <Icon name={item.icon} size={22} />
+            </div>
+            <h3 class="card__title">{item.title}</h3>
+            <p class="card__text" style="margin-bottom:0;">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: Service Areas -->
+  <section class="section section--offwhite" aria-labelledby="areas-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">5 Km Service Radius</span>
+        <h2 id="areas-heading">Our Service Areas</h2>
+        <p>
+          All pickups are coordinated from our Near 2 Taki, Sandhurst Road, Byculla base across verified Mumbai residential neighbourhoods within 5 km.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {featuredLocations.map((loc, idx) => (
+          <article class="card" style={`padding:22px;--reveal-delay:${(idx % 3) * 55}ms`} data-reveal>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <span style="color:var(--color-green);">
+                <Icon name="map-pin" size={20} />
+              </span>
+              <h3 style="margin:0;font-size:1.12rem;">
+                <a href={`/service-areas/${loc.slug}/`} style="color:var(--color-charcoal);">{loc.title}</a>
+              </h3>
+            </div>
+            <p class="card__text">{loc.shortDesc}</p>
+            <div class="card__actions">
+              <a href={`/service-areas/${loc.slug}/`} class="btn btn--outline btn--sm">
+                View Details
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:32px;" data-reveal>
+        <a href="/service-areas/" class="btn btn--primary">
+          <Icon name="map-pin" size={18} />
+          View Areas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 11: Helpful Scrap Articles -->
+  <section class="section section--white" aria-labelledby="articles-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Scrap Guides</span>
+        <h2 id="articles-heading">Helpful Scrap Articles</h2>
+        <p>
+          Practical residential guides on sorting metals, preparing old appliances safely and selling household scrap in Mumbai.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {featuredBlogs.map((post, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 60}ms`}>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={post.imageKey}
+                alt={post.imageAlt}
+                label={post.category}
+                iconName="recycle"
+              />
+            </div>
+            <div class="card__body">
+              <span style="font-size:0.78rem;font-weight:600;color:var(--color-green);margin-bottom:6px;">
+                {post.category}
+              </span>
+              <h3 class="card__title">
+                <a href={`/blog/${post.slug}/`} style="color:inherit;">{post.title}</a>
+              </h3>
+              <p class="card__text">{post.excerpt}</p>
+              <div class="card__actions">
+                <a href={`/blog/${post.slug}/`} class="btn btn--outline btn--sm">
+                  Read More
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:32px;" data-reveal>
+        <a href="/blog/" class="btn btn--primary">
+          Read More
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 12: Contact and Location -->
+  <section class="section section--offwhite" aria-labelledby="contact-location-heading">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Direct Reach</span>
+        <h2 id="contact-location-heading">Contact And Location</h2>
+        <p>
+          Reach Istiyak Bhangar Wala directly by phone call, WhatsApp or email—no contact forms required.
+        </p>
+      </div>
+
+      <div class="grid grid-2" style="align-items:stretch;">
+        <div class="card" style="padding:28px;justify-content:space-between;" data-reveal>
+          <div>
+            <h3>Direct Contact Details</h3>
+            <p>
+              Speak directly with us to check residential scrap buying rates or arrange home pickup within 5 km of Sandhurst Road and Byculla.
+            </p>
+            <ul style="list-style:none;padding:0;margin:20px 0;">
+              <li style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;">
+                <span style="color:var(--color-green);margin-top:3px;"><Icon name="phone" size={20} /></span>
+                <div>
+                  <strong>Phone Number</strong><br />
+                  <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+                </div>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;">
+                <span style="color:var(--color-green);margin-top:3px;"><Icon name="whatsapp" size={20} /></span>
+                <div>
+                  <strong>WhatsApp</strong><br />
+                  <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer">
+                    {SITE.phoneDisplay}
+                  </a>
+                </div>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;">
+                <span style="color:var(--color-green);margin-top:3px;"><Icon name="mail" size={20} /></span>
+                <div>
+                  <strong>Email Address</strong><br />
+                  <a href={SITE.emailHref}>{SITE.email}</a>
+                </div>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;margin-bottom:0;">
+                <span style="color:var(--color-green);margin-top:3px;"><Icon name="map-pin" size={20} /></span>
+                <div>
+                  <strong>Business Location</strong><br />
+                  <span>{SITE.locationFull}</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="btn-group">
+            <a href={SITE.phoneHref} class="btn btn--primary">
+              <Icon name="phone" size={18} />
+              Call Now
+            </a>
+            <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+              <Icon name="whatsapp" size={18} />
+              WhatsApp Us
+            </a>
+            <a href={SITE.mapDirectionsDefault} class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              <Icon name="map-pin" size={18} />
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <GoogleMapSection />
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 13: Customer Testimonials (Immediately Above Homepage FAQ) -->
+  <ReviewsCarousel />
+
+  <!-- Section 14: Exactly 8 Homepage FAQs -->
+  <FAQSection faqs={HOMEPAGE_FAQS} idPrefix="home-faq" surface="offwhite" />
+
+  <!-- Section 15: Final CTA -->
+  <FinalCTA />
+</BaseLayout>

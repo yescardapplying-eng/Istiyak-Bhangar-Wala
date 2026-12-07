@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import GoogleMapSection from '@/components/GoogleMapSection.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import {
+  VERIFIED_LOCATIONS,
+  ALL_VERIFIED_NEIGHBOURHOODS,
+  BORDERLINE_CONFIRM_AREAS,
+} from '@/data/locations';
+import { SERVICE_AREAS_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Service Areas' },
+];
+---
+
+<BaseLayout
+  title="Service Areas Within 5 km of Byculla | Istiyak Bhangar Wala"
+  description="Check residential scrap collection areas within 5 km of Near 2 Taki, Sandhurst Road, Byculla: Mazgaon, Dongri, Nagpada, Mumbai Central, Grant Road & more."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width:780px;" data-reveal>
+        <span class="eyebrow">Maximum 5 Km Radius</span>
+        <h1>Our Service Areas</h1>
+        <p>
+          Istiyak Bhangar Wala operates from Near 2 Taki, Sandhurst Road, Byculla, Mumbai, and serves residential homes, apartments and cooperative housing societies within a maximum 5-kilometre coverage area. We do not operate separate branch shops in every locality.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Local Guides</span>
+        <h2>Verified Locality Pages</h2>
+        <p>
+          Explore detailed residential scrap buying information for key Mumbai neighbourhoods near Sandhurst Road and Byculla.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {VERIFIED_LOCATIONS.map((loc, idx) => (
+          <article class="card" style={`padding:22px;--reveal-delay:${(idx % 3) * 45}ms`} data-reveal>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <span style="color:var(--color-green);">
+                <Icon name="map-pin" size={20} />
+              </span>
+              <h3 style="margin:0;font-size:1.12rem;">
+                <a href={`/service-areas/${loc.slug}/`} style="color:var(--color-charcoal);">{loc.title}</a>
+              </h3>
+            </div>
+            <p class="card__text">{loc.shortDesc}</p>
+            <div class="card__actions">
+              <a href={`/service-areas/${loc.slug}/`} class="btn btn--outline btn--sm">
+                View Details
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid grid-2" style="align-items:start;">
+      <div data-reveal>
+        <h2>Verified Neighbourhood Coverage</h2>
+        <p>
+          The neighbourhoods listed below lie within the verified 5-kilometre zone around 2 Taki, Sandhurst Road and Byculla:
+        </p>
+        <ul class="pill-list" style="margin-bottom:20px;">
+          {ALL_VERIFIED_NEIGHBOURHOODS.map((area) => (
+            <li class="pill-link" style="margin:0;">{area}</li>
+          ))}
+        </ul>
+
+        <div class="notice-box" style="margin:0;">
+          <strong>Borderline Localities ({BORDERLINE_CONFIRM_AREAS.join(', ')}):</strong>
+          <p style="margin:6px 0 0;font-size:0.93rem;">
+            Areas sitting near the 5 km boundary depend on your exact lane or society location. Please call <strong>{SITE.phoneDisplay}</strong> with your landmark to confirm availability before scheduling.
+          </p>
+        </div>
+      </div>
+
+      <GoogleMapSection />
+    </div>
+  </section>
+
+  <FAQSection faqs={SERVICE_AREAS_FAQS} idPrefix="areas-faq" surface="offwhite" />
+  <FinalCTA />
+</BaseLayout>

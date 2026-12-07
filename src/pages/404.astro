@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+---
+
+<BaseLayout
+  title="Page Not Found | Istiyak Bhangar Wala"
+  description="The page you requested could not be found on Istiyak Bhangar Wala. Explore residential scrap buying services or call +91 90291 13843."
+  noindex={true}
+>
+  <section class="section section--offwhite">
+    <div class="container" style="max-width:680px;text-align:center;" data-reveal>
+      <span class="eyebrow">404 Error</span>
+      <h1>Page Not Found</h1>
+      <p>
+        The page you are looking for may have moved or does not exist. You can return to our homepage, browse residential scrap categories, or call us directly.
+      </p>
+      <div class="btn-group" style="justify-content:center;margin-top:24px;">
+        <a href="/" class="btn btn--primary">
+          <Icon name="home" size={18} />
+          Home Page
+        </a>
+        <a href={SITE.phoneHref} class="btn btn--outline">
+          <Icon name="phone" size={18} />
+          Call Now
+        </a>
+        <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={18} />
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

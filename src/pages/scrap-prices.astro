@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { SCRAP_MATERIALS } from '@/data/materials';
+import { SCRAP_PRICES_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Scrap Prices' },
+];
+---
+
+<BaseLayout
+  title="Residential Scrap Prices Enquiry | Istiyak Bhangar Wala"
+  description="Ask today’s residential scrap buying prices near 2 Taki, Sandhurst Road & Byculla. Call +91 90291 13843 or WhatsApp for copper, brass, iron, raddi & appliance rates."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width:780px;" data-reveal>
+        <span class="eyebrow">Direct Rate Enquiry</span>
+        <h1>Get Your Scrap Price</h1>
+        <p>
+          Final buying prices for residential scrap depend on material type, grade purity, physical condition, dryness, total net weight and prevailing local buying rates in Mumbai. Instead of showing fixed or outdated rate charts, we invite you to ask directly by phone or WhatsApp for current rates.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.prices)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container">
+      <div class="grid grid-3" style="margin-bottom:36px;">
+        <article class="card" style="padding:22px;" data-reveal>
+          <div class="icon-box"><Icon name="scale" size={22} /></div>
+          <h3>Material Grade Matters</h3>
+          <p style="margin:0;">
+            Bare copper, insulated wires, brass taps, kitchen stainless steel and mild iron carry distinct rates and are weighed separately.
+          </p>
+        </article>
+        <article class="card" style="padding:22px;--reveal-delay:60ms" data-reveal>
+          <div class="icon-box"><Icon name="check" size={22} /></div>
+          <h3>Clean Dry Condition</h3>
+          <p style="margin:0;">
+            Dry newspapers, clean cartons and utensils free of heavy non-metal attachments ensure cleaner category grading.
+          </p>
+        </article>
+        <article class="card" style="padding:22px;--reveal-delay:120ms" data-reveal>
+          <div class="icon-box"><Icon name="phone" size={22} /></div>
+          <h3>Confirm Before Handover</h3>
+          <p style="margin:0;">
+            Tap Ask Price on any item below to call {SITE.phoneDisplay} or send photos on WhatsApp for transparent rate guidance.
+          </p>
+        </article>
+      </div>
+
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">All Materials</span>
+        <h2>Ask Material Buying Price</h2>
+      </div>
+
+      <div class="grid grid-3">
+        {SCRAP_MATERIALS.map((item, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 40}ms`}>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={item.imageKey}
+                alt={item.imageAlt}
+                label={item.title}
+              />
+            </div>
+            <div class="card__body">
+              <span style="font-size:0.76rem;font-weight:600;color:var(--color-green);margin-bottom:4px;">
+                {item.category}
+              </span>
+              <h3 class="card__title">
+                <a href={`/scrap/${item.slug}/`} style="color:inherit;">{item.title}</a>
+              </h3>
+              <p class="card__text">{item.shortDesc}</p>
+              <div class="card__actions">
+                <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+                  <Icon name="phone" size={15} />
+                  Ask Price
+                </a>
+                <a
+                  href={whatsappLink(WHATSAPP_MESSAGES.material(item.title))}
+                  class="btn btn--whatsapp btn--sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={15} />
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={SCRAP_PRICES_FAQS} idPrefix="prices-faq" surface="white" />
+  <FinalCTA />
+</BaseLayout>

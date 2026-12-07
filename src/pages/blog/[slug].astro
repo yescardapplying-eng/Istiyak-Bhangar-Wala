@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { ALL_BLOGS, type BlogPost } from '@/data/blogs';
+import { SCRAP_MATERIALS } from '@/data/materials';
+import { RESIDENTIAL_SERVICES } from '@/data/services';
+import { VERIFIED_LOCATIONS } from '@/data/locations';
+
+export function getStaticPaths() {
+  return ALL_BLOGS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: post.title },
+];
+
+const relatedMaterials = SCRAP_MATERIALS.filter((m) =>
+  post.relatedMaterialSlugs.includes(m.slug)
+);
+const relatedServices = RESIDENTIAL_SERVICES.filter((s) =>
+  post.relatedServiceSlugs.includes(s.slug)
+);
+const relatedLocations = VERIFIED_LOCATIONS.filter((l) =>
+  post.relatedLocationSlugs.includes(l.slug)
+);
+const relatedBlogs = ALL_BLOGS.filter((b) =>
+  post.relatedBlogSlugs.includes(b.slug)
+);
+
+const siteOrigin = (Astro.site?.toString() || 'https://example.com').replace(/\/+$/, '');
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.seoDescription,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+  publisher: {
+    '@id': `${siteOrigin}/#localbusiness`,
+  },
+  mainEntityOfPage: `${siteOrigin}/blog/${post.slug}/`,
+};
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.seoDescription}
+  breadcrumbs={breadcrumbs}
+  schemas={[blogSchema]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container page-hero--split">
+      <div data-reveal>
+        <span class="eyebrow">{post.category}</span>
+        <h1>{post.title}</h1>
+        <p>{post.intro}</p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" data-reveal="scale">
+        <VisualMedia
+          imageKey={post.imageKey}
+          alt={post.imageAlt}
+          label={post.title}
+          widths={[480, 820]}
+          sizes="(max-width: 860px) 100vw, 48vw"
+          priority={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container prose">
+      <nav class="toc-box" aria-label="Table of Contents" data-reveal>
+        <h2 style="font-size:1.1rem;margin-top:0;margin-bottom:10px;color:var(--color-charcoal);">
+          In This Guide
+        </h2>
+        <ul style="margin:0;">
+          {post.sections.map((sec) => (
+            <li>
+              <a href={`#${sec.id}`}>{sec.heading}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {post.safetyNote && (
+        <div class="notice-box" data-reveal>
+          <p style="margin:0;"><strong>{post.safetyNote}</strong></p>
+        </div>
+      )}
+
+      {post.sections.map((sec) => (
+        <article id={sec.id} data-reveal>
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {sec.bullets && (
+            <ul>
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          {sec.numbered && (
+            <ol>
+              {sec.numbered.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ol>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid grid-3">
+      <div data-reveal>
+        <h2 style="font-size:1.25rem;">Related Scrap Materials</h2>
+        <ul class="pill-list">
+          {relatedMaterials.map((m) => (
+            <li><a href={`/scrap/${m.slug}/`} class="pill-link">{m.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal style="--reveal-delay:60ms">
+        <h2 style="font-size:1.25rem;">Related Services</h2>
+        <ul class="pill-list">
+          {relatedServices.map((s) => (
+            <li><a href={`/services/${s.slug}/`} class="pill-link">{s.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal style="--reveal-delay:120ms">
+        <h2 style="font-size:1.25rem;">Covered Localities</h2>
+        <ul class="pill-list">
+          {relatedLocations.map((l) => (
+            <li><a href={`/service-areas/${l.slug}/`} class="pill-link">{l.name}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:36px;" data-reveal>
+      <h2 style="font-size:1.35rem;">Related Scrap Articles</h2>
+      <div class="grid grid-3">
+        {relatedBlogs.map((rb) => (
+          <article class="card" style="padding:20px;">
+            <span style="font-size:0.78rem;font-weight:600;color:var(--color-green);margin-bottom:6px;">
+              {rb.category}
+            </span>
+            <h3 class="card__title">
+              <a href={`/blog/${rb.slug}/`} style="color:inherit;">{rb.title}</a>
+            </h3>
+            <p class="card__text">{rb.excerpt}</p>
+            <div class="card__actions">
+              <a href={`/blog/${rb.slug}/`} class="btn btn--outline btn--sm">Read More</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={post.faqs} idPrefix={`blog-${post.slug}`} surface="offwhite" />
+  <FinalCTA />
+</BaseLayout>

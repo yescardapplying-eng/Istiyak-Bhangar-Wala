@@ -1,0 +1,40 @@
+---
+import { SITE } from '@/data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  areaLabel?: string;
+  mapEmbedUrl?: string;
+  directionsUrl?: string;
+}
+
+const {
+  title = 'Local Area Map',
+  areaLabel = 'General Sandhurst Road, 2 Taki and Byculla coverage area (5 km residential radius). Exact shop pin shown once verified.',
+  mapEmbedUrl = SITE.mapEmbedDefault,
+  directionsUrl = SITE.mapDirectionsDefault,
+} = Astro.props;
+---
+
+<div class="card" style="padding:20px;" data-reveal>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+    <div>
+      <h3 style="margin-bottom:4px;">{title}</h3>
+      <p style="margin:0;font-size:0.9rem;">{areaLabel}</p>
+    </div>
+    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+      <Icon name="map-pin" size={16} />
+      Get Directions
+    </a>
+  </div>
+  <div class="map-frame-wrap">
+    <iframe
+      title={title}
+      data-map-src={mapEmbedUrl}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>

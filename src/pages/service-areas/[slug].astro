@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import GoogleMapSection from '@/components/GoogleMapSection.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { VERIFIED_LOCATIONS, type VerifiedLocation } from '@/data/locations';
+import { SCRAP_MATERIALS } from '@/data/materials';
+import { RESIDENTIAL_SERVICES } from '@/data/services';
+
+export function getStaticPaths() {
+  return VERIFIED_LOCATIONS.map((location) => ({
+    params: { slug: location.slug },
+    props: { location },
+  }));
+}
+
+interface Props {
+  location: VerifiedLocation;
+}
+
+const { location } = Astro.props;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Service Areas', href: '/service-areas/' },
+  { label: location.name },
+];
+
+const nearbyLocations = VERIFIED_LOCATIONS.filter((l) =>
+  location.nearbySlugs.includes(l.slug)
+);
+const keyMaterials = SCRAP_MATERIALS.slice(0, 8);
+const keyServices = RESIDENTIAL_SERVICES.slice(0, 4);
+---
+
+<BaseLayout
+  title={location.seoTitle}
+  description={location.seoDescription}
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width:780px;" data-reveal>
+        <span class="eyebrow">{location.areaCharacter}</span>
+        <h1>{location.title}</h1>
+        <p>{location.localContext}</p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a
+            href={whatsappLink(WHATSAPP_MESSAGES.location(location.name))}
+            class="btn btn--whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container grid grid-2">
+      <article class="card" style="padding:26px;" data-reveal>
+        <h2>Common Local Scrap Items</h2>
+        <ul style="margin-bottom:0;">
+          {location.commonScrapTypes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card" style="padding:26px;--reveal-delay:70ms" data-reveal>
+        <h2>Local Pickup Coordination</h2>
+        <ul style="margin-bottom:0;">
+          {location.pickupNotes.map((note) => (
+            <li>{note}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid grid-2" style="align-items:start;">
+      <div data-reveal>
+        <h2>Scrap Materials We Buy</h2>
+        <ul class="pill-list" style="margin-bottom:24px;">
+          {keyMaterials.map((mat) => (
+            <li>
+              <a href={`/scrap/${mat.slug}/`} class="pill-link">{mat.title}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/what-we-buy/" class="pill-link">View Details</a>
+          </li>
+        </ul>
+
+        <h2>Nearby Service Areas</h2>
+        <ul class="pill-list" style="margin-bottom:24px;">
+          {nearbyLocations.map((near) => (
+            <li>
+              <a href={`/service-areas/${near.slug}/`} class="pill-link">{near.name}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/service-areas/" class="pill-link">View Areas</a>
+          </li>
+        </ul>
+
+        <h2>Residential Services</h2>
+        <ul class="pill-list">
+          {keyServices.map((srv) => (
+            <li>
+              <a href={`/services/${srv.slug}/`} class="pill-link">{srv.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <GoogleMapSection
+        title="Local Area Map"
+        areaLabel={`Residential scrap collection in ${location.name} coordinated from Near 2 Taki, Sandhurst Road, Byculla (within 5 km radius).`}
+        mapEmbedUrl={location.mapEmbedUrl}
+        directionsUrl={location.directionsUrl}
+      />
+    </div>
+  </section>
+
+  <FAQSection faqs={location.faqs} idPrefix={`loc-${location.slug}`} surface="offwhite" />
+  <FinalCTA whatsappText={WHATSAPP_MESSAGES.location(location.name)} />
+</BaseLayout>

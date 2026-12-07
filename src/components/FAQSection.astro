@@ -1,0 +1,65 @@
+---
+import type { FAQItem } from '@/data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  heading?: string;
+  eyebrow?: string;
+  faqs: FAQItem[];
+  idPrefix?: string;
+  surface?: 'white' | 'offwhite';
+}
+
+const {
+  heading = 'Frequently Asked Questions',
+  eyebrow = 'Quick Answers',
+  faqs,
+  idPrefix = 'faq',
+  surface = 'offwhite',
+} = Astro.props;
+---
+
+<section class:list={['section', surface === 'white' ? 'section--white' : 'section--offwhite']} aria-labelledby={`${idPrefix}-heading`}>
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id={`${idPrefix}-heading`}>{heading}</h2>
+    </div>
+
+    <div class="faq-list" data-faq-list>
+      {faqs.map((item, idx) => {
+        const triggerId = `${idPrefix}-trigger-${idx}`;
+        const panelId = `${idPrefix}-panel-${idx}`;
+        return (
+          <div class="faq-item" data-faq-item data-reveal style={`--reveal-delay:${idx * 45}ms`}>
+            <button
+              type="button"
+              id={triggerId}
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls={panelId}
+              data-faq-trigger
+            >
+              <span>{item.question}</span>
+              <span class="faq-icon" aria-hidden="true">
+                <Icon name="plus" size={16} />
+              </span>
+            </button>
+            <div
+              id={panelId}
+              class="faq-panel"
+              role="region"
+              aria-labelledby={triggerId}
+            >
+              <div class="faq-panel__inner">
+                <div class="faq-answer">
+                  <p style="margin:0;">{item.answer}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

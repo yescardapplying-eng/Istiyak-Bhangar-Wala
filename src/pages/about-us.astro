@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { ABOUT_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us' },
+];
+---
+
+<BaseLayout
+  title="About Us | Istiyak Bhangar Wala — Byculla, Mumbai"
+  description="Learn about Istiyak Bhangar Wala, a local residential scrap buyer near 2 Taki, Sandhurst Road, Byculla serving homes within 5 km in Mumbai."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container page-hero--split">
+      <div data-reveal>
+        <span class="eyebrow">Residential Scrap Buyer</span>
+        <h1>About Istiyak Bhangar Wala</h1>
+        <p>
+          Istiyak Bhangar Wala is a local residential scrap-buying business based Near 2 Taki, Sandhurst Road, Byculla, Mumbai. We help homeowners, tenants, apartments and cooperative housing societies sell household scrap cleanly and directly.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" data-reveal="scale">
+        <VisualMedia
+          imageKey="about-scrap-collection"
+          alt="Illustrative residential scrap weighing and sorting scene outside a sunlit Mumbai apartment gate"
+          widths={[480, 820]}
+          sizes="(max-width: 860px) 100vw, 48vw"
+          priority={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container grid grid-2">
+      <article class="card" style="padding:28px;" data-reveal>
+        <div class="icon-box"><Icon name="home" size={24} /></div>
+        <h2>Residential Scrap Focus Only</h2>
+        <p>
+          Our work is dedicated strictly to residential customers—flats, chawls, bungalows and cooperative housing societies within a maximum 5 km radius of Near 2 Taki, Sandhurst Road, Byculla.
+        </p>
+        <p style="margin-bottom:0;">
+          We do not collect industrial factory waste, warehouse liquidations, commercial construction demolition debris or heavy industrial machinery.
+        </p>
+      </article>
+
+      <article class="card" style="padding:28px;" data-reveal style="--reveal-delay:80ms">
+        <div class="icon-box"><Icon name="map-pin" size={24} /></div>
+        <h2>Genuine Local Mumbai Base</h2>
+        <p>
+          Operating from {SITE.locationFull}, we cover verified nearby residential localities including Byculla, Sandhurst Road, Mazgaon, Dongri, Nagpada, Bhendi Bazaar, Mumbai Central, Grant Road, Girgaon, Bhuleshwar, Chinchpokli and Mahalaxmi.
+        </p>
+        <div class="card__actions">
+          <a href="/service-areas/" class="btn btn--outline btn--sm">View Areas</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid grid-2">
+      <article class="card" style="padding:28px;" data-reveal>
+        <h2>Materials We Regularly Handle</h2>
+        <ul>
+          <li>Household metals: iron, copper, brass, aluminium, mild steel and stainless steel utensils.</li>
+          <li>Paper and plastic: daily newspapers, school books, cardboard cartons and domestic plastics.</li>
+          <li>Old residential appliances: uninstalled ACs, refrigerators, washing machines, fans, geysers and microwaves.</li>
+          <li>Residential e-waste and mixed bhangar: house wires, old computers, laptops and TVs (subject to confirmation).</li>
+        </ul>
+        <div class="card__actions">
+          <a href="/what-we-buy/" class="btn btn--outline btn--sm">View Details</a>
+        </div>
+      </article>
+
+      <article class="card" style="padding:28px;" data-reveal style="--reveal-delay:80ms">
+        <h2>Direct Customer Communication</h2>
+        <p>
+          Rather than using complex booking forms or third-party aggregators, every enquiry goes directly to our phone and WhatsApp at <strong>{SITE.phoneDisplay}</strong>.
+        </p>
+        <p>
+          Share your locality, describe or photograph your residential scrap items, receive current rate guidance and confirm a practical pickup time directly with us.
+        </p>
+        <div class="card__actions">
+          <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+            <Icon name="phone" size={16} />
+            Call Now
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <FAQSection faqs={ABOUT_FAQS} idPrefix="about-faq" surface="offwhite" />
+  <FinalCTA />
+</BaseLayout>

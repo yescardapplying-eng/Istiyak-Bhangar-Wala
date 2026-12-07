@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { SCRAP_MATERIALS, type MaterialGroup } from '@/data/materials';
+import { WHAT_WE_BUY_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'What We Buy' },
+];
+
+const groups: MaterialGroup[] = [
+  'Metals',
+  'Paper & Plastic',
+  'Old Appliances',
+  'Electrical & Household',
+];
+---
+
+<BaseLayout
+  title="What We Buy | Residential Scrap Materials — Istiyak Bhangar Wala"
+  description="Explore all 25 residential scrap materials bought by Istiyak Bhangar Wala near Byculla & Sandhurst Road: iron, copper, brass, raddi, plastic & old appliances."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width:760px;" data-reveal>
+        <span class="eyebrow">25 Residential Categories</span>
+        <h1>What We Buy</h1>
+        <p>
+          Istiyak Bhangar Wala buys accepted household scrap from flats, homes and cooperative housing societies within 5 km of Near 2 Taki, Sandhurst Road, Byculla. Browse every residential scrap category below to view preparation details or ask today’s buying price.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((groupName, gIdx) => {
+    const items = SCRAP_MATERIALS.filter((m) => m.category === groupName);
+    const sectionSurface = gIdx % 2 === 0 ? 'section--offwhite' : 'section--white';
+    return (
+      <section class:list={['section', sectionSurface]}>
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="eyebrow">Category</span>
+            <h2>{groupName}</h2>
+          </div>
+
+          <div class="grid grid-3">
+            {items.map((item, idx) => (
+              <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 50}ms`}>
+                <div class="card__media">
+                  <VisualMedia
+                    imageKey={item.imageKey}
+                    alt={item.imageAlt}
+                    label={item.title}
+                  />
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">
+                    <a href={`/scrap/${item.slug}/`} style="color:inherit;">{item.title}</a>
+                  </h3>
+                  <p class="card__text">{item.shortDesc}</p>
+                  <div class="card__actions">
+                    <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+                      <Icon name="phone" size={15} />
+                      Ask Price
+                    </a>
+                    <a href={`/scrap/${item.slug}/`} class="btn btn--outline btn--sm">
+                      View Details
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="section section--offwhite">
+    <div class="container">
+      <div class="notice-box" style="max-width:860px;margin-inline:auto;" data-reveal>
+        <h2 style="font-size:1.3rem;">Material Acceptance Notice</h2>
+        <p style="margin-bottom:0;">
+          We buy accepted residential scrap only. We do not publish unsupported claims regarding hazardous, medical, chemical, pressurised or regulated waste. If you are unsure whether an item—such as a damaged battery, CFL/tube light or older CRT television—can be accepted, call <strong>{SITE.phoneDisplay}</strong> to confirm beforehand.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={WHAT_WE_BUY_FAQS} idPrefix="wwb-faq" surface="white" />
+  <FinalCTA />
+</BaseLayout>

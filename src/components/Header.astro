@@ -1,0 +1,178 @@
+---
+import { SITE } from '@/data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isActive = (path: string) => {
+  if (path === '/') return currentPath === '/';
+  return currentPath === path || currentPath.startsWith(path);
+};
+
+const scrapLinks = [
+  { label: 'All Scrap Materials', href: '/what-we-buy/' },
+  { label: 'Scrap Prices Enquiry', href: '/scrap-prices/' },
+  { label: 'Iron Scrap', href: '/scrap/iron/' },
+  { label: 'Copper Scrap', href: '/scrap/copper/' },
+  { label: 'Brass Scrap', href: '/scrap/brass/' },
+  { label: 'Aluminium Scrap', href: '/scrap/aluminium/' },
+  { label: 'Old AC Scrap', href: '/scrap/ac/' },
+  { label: 'Newspaper Scrap', href: '/scrap/newspaper/' },
+];
+
+const serviceLinks = [
+  { label: 'All Residential Services', href: '/services/' },
+  { label: 'Residential Scrap Buying', href: '/services/residential-scrap/' },
+  { label: 'Household Scrap Pickup', href: '/services/household-scrap-pickup/' },
+  { label: 'Metal Scrap Buying', href: '/services/metal-scrap/' },
+  { label: 'Old Appliance Scrap', href: '/services/old-appliance-scrap/' },
+  { label: 'Paper and Plastic Scrap', href: '/services/paper-plastic-scrap/' },
+  { label: 'Electronic Scrap Buying', href: '/services/electronic-scrap/' },
+  { label: 'Housing Society Scrap', href: '/services/housing-society-scrap/' },
+  { label: 'Mixed Household Scrap', href: '/services/mixed-household-scrap/' },
+];
+
+const areaLinks = [
+  { label: 'All Covered Areas', href: '/service-areas/' },
+  { label: 'Byculla', href: '/service-areas/byculla/' },
+  { label: 'Sandhurst Road & 2 Taki', href: '/service-areas/sandhurst-road/' },
+  { label: 'Mazgaon', href: '/service-areas/mazgaon/' },
+  { label: 'Dongri', href: '/service-areas/dongri/' },
+  { label: 'Nagpada', href: '/service-areas/nagpada/' },
+  { label: 'Mumbai Central', href: '/service-areas/mumbai-central/' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a href="/" class="brand-logo-link" aria-label={SITE.name + ' Home'}>
+      <img
+        src={SITE.logoMain}
+        alt={SITE.logoAlt}
+        width="1024"
+        height="341"
+        class="brand-logo-img"
+      />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <div class="nav-item">
+        <a href="/" class:list={['nav-link', { 'is-active': isActive('/') }]} aria-current={isActive('/') ? 'page' : undefined}>
+          Home
+        </a>
+      </div>
+
+      <div class="nav-item">
+        <a href="/about-us/" class:list={['nav-link', { 'is-active': isActive('/about-us/') }]} aria-current={isActive('/about-us/') ? 'page' : undefined}>
+          About
+        </a>
+      </div>
+
+      <div class="nav-item">
+        <a
+          href="/what-we-buy/"
+          class:list={['nav-link', { 'is-active': isActive('/what-we-buy/') || isActive('/scrap/') || isActive('/scrap-prices/') }]}
+          aria-current={isActive('/what-we-buy/') ? 'page' : undefined}
+        >
+          What We Buy
+          <Icon name="chevron-down" size={14} />
+        </a>
+        <div class="nav-dropdown" role="menu">
+          {scrapLinks.map((item) => (
+            <a href={item.href} class:list={[{ 'is-active': isActive(item.href) }]}>{item.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a
+          href="/services/"
+          class:list={['nav-link', { 'is-active': isActive('/services/') }]}
+          aria-current={isActive('/services/') ? 'page' : undefined}
+        >
+          Services
+          <Icon name="chevron-down" size={14} />
+        </a>
+        <div class="nav-dropdown" role="menu">
+          {serviceLinks.map((item) => (
+            <a href={item.href} class:list={[{ 'is-active': isActive(item.href) }]}>{item.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a
+          href="/service-areas/"
+          class:list={['nav-link', { 'is-active': isActive('/service-areas/') }]}
+          aria-current={isActive('/service-areas/') ? 'page' : undefined}
+        >
+          Service Areas
+          <Icon name="chevron-down" size={14} />
+        </a>
+        <div class="nav-dropdown" role="menu">
+          {areaLinks.map((item) => (
+            <a href={item.href} class:list={[{ 'is-active': isActive(item.href) }]}>{item.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a href="/blog/" class:list={['nav-link', { 'is-active': isActive('/blog/') }]} aria-current={isActive('/blog/') ? 'page' : undefined}>
+          Blog
+        </a>
+      </div>
+
+      <div class="nav-item">
+        <a href="/contact-us/" class:list={['nav-link', { 'is-active': isActive('/contact-us/') }]} aria-current={isActive('/contact-us/') ? 'page' : undefined}>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <a href={SITE.phoneHref} class="btn btn--primary btn--sm header-cta">
+      <Icon name="phone" size={16} />
+      Call Now
+    </a>
+
+    <button
+      type="button"
+      class="mobile-menu-toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      data-mobile-menu-toggle
+    >
+      <Icon name="menu" size={22} />
+    </button>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    class="mobile-nav-drawer"
+    aria-hidden="true"
+    data-mobile-nav-drawer
+  >
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="/" class:list={['mobile-nav-link', { 'is-active': isActive('/') }]}>Home</a></li>
+        <li><a href="/about-us/" class:list={['mobile-nav-link', { 'is-active': isActive('/about-us/') }]}>About</a></li>
+        <li><a href="/what-we-buy/" class:list={['mobile-nav-link', { 'is-active': isActive('/what-we-buy/') }]}>What We Buy</a></li>
+        <li><a href="/scrap-prices/" class:list={['mobile-nav-link', { 'is-active': isActive('/scrap-prices/') }]}>Scrap Prices</a></li>
+        <li><a href="/services/" class:list={['mobile-nav-link', { 'is-active': isActive('/services/') }]}>Services</a></li>
+        <li><a href="/service-areas/" class:list={['mobile-nav-link', { 'is-active': isActive('/service-areas/') }]}>Service Areas</a></li>
+        <li><a href="/blog/" class:list={['mobile-nav-link', { 'is-active': isActive('/blog/') }]}>Blog</a></li>
+        <li><a href="/contact-us/" class:list={['mobile-nav-link', { 'is-active': isActive('/contact-us/') }]}>Contact</a></li>
+      </ul>
+      <div class="btn-group">
+        <a href={SITE.phoneHref} class="btn btn--primary" style="width:100%;">
+          <Icon name="phone" size={18} />
+          Call Now
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

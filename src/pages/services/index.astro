@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { RESIDENTIAL_SERVICES } from '@/data/services';
+import { SERVICES_OVERVIEW_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services' },
+];
+---
+
+<BaseLayout
+  title="Residential Scrap Services in Byculla | Istiyak Bhangar Wala"
+  description="Explore residential scrap buying, household scrap pickup, old appliance scrap & housing society collection within 5 km of Sandhurst Road and Byculla."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width:780px;" data-reveal>
+        <span class="eyebrow">8 Residential Services</span>
+        <h1>Our Residential Scrap Services</h1>
+        <p>
+          Istiyak Bhangar Wala offers strictly residential scrap buying services for flats, independent homes and cooperative housing societies within 5 km of Near 2 Taki, Sandhurst Road, Byculla. We do not offer industrial or factory clearance.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container">
+      <div class="grid grid-2">
+        {RESIDENTIAL_SERVICES.map((srv, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 2) * 60}ms`}>
+            <div class="card__media" style="aspect-ratio:16/9;">
+              <VisualMedia
+                imageKey={srv.imageKey}
+                alt={srv.imageAlt}
+                label={srv.title}
+                iconName="home"
+              />
+            </div>
+            <div class="card__body">
+              <h2 class="card__title" style="font-size:1.35rem;">
+                <a href={`/services/${srv.slug}/`} style="color:inherit;">{srv.title}</a>
+              </h2>
+              <p class="card__text">{srv.intro}</p>
+              <div class="card__actions">
+                <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+                  <Icon name="phone" size={15} />
+                  Call Now
+                </a>
+                <a href={`/services/${srv.slug}/`} class="btn btn--outline btn--sm">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">Simple Coordination</span>
+        <h2>Residential Collection Process</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="card" style="padding:22px;" data-reveal>
+          <h3>Contact Us</h3>
+          <p style="margin:0;">Call {SITE.phoneDisplay} or message us on WhatsApp directly.</p>
+        </article>
+        <article class="card" style="padding:22px;--reveal-delay:60ms" data-reveal>
+          <h3>Share Scrap Details</h3>
+          <p style="margin:0;">Share your locality, items and photos if available.</p>
+        </article>
+        <article class="card" style="padding:22px;--reveal-delay:120ms" data-reveal>
+          <h3>Confirm Scrap Price</h3>
+          <p style="margin:0;">Receive transparent buying rate guidance before pickup.</p>
+        </article>
+        <article class="card" style="padding:22px;--reveal-delay:180ms" data-reveal>
+          <h3>Arrange Scrap Collection</h3>
+          <p style="margin:0;">Confirm a residential collection slot subject to availability.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={SERVICES_OVERVIEW_FAQS} idPrefix="services-faq" surface="offwhite" />
+  <FinalCTA />
+</BaseLayout>

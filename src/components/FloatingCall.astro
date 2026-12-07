@@ -1,0 +1,13 @@
+---
+import { SITE } from '@/data/site';
+import Icon from './Icon.astro';
+---
+
+<a
+  href={SITE.phoneHref}
+  class="floating-call-btn"
+  aria-label={`Call ${SITE.name} on ${SITE.phoneDisplay}`}
+  title={`Call ${SITE.phoneDisplay}`}
+>
+  <Icon name="phone" size={26} />
+</a>

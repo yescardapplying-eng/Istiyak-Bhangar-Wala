@@ -1,0 +1,94 @@
+---
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="footer-logo-wrap" aria-label={SITE.name}>
+          <img
+            src={SITE.logoMain}
+            alt={SITE.logoAlt}
+            width="1024"
+            height="341"
+            style="height:44px;width:auto;object-fit:contain;"
+          />
+        </a>
+        <p style="color:rgba(245,247,242,0.84);font-size:0.92rem;">
+          Istiyak Bhangar Wala is a local residential scrap buyer near 2 Taki, Sandhurst Road, Byculla, Mumbai, purchasing household metal scrap, old appliances, newspapers and residential scrap within a 5 km radius.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/what-we-buy/">What We Buy</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/scrap-prices/">Scrap Prices</a></li>
+          <li><a href="/service-areas/">Service Areas</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Scrap Materials</p>
+        <ul class="footer-links">
+          <li><a href="/scrap/iron/">Iron Scrap</a></li>
+          <li><a href="/scrap/copper/">Copper Scrap</a></li>
+          <li><a href="/scrap/brass/">Brass Scrap</a></li>
+          <li><a href="/scrap/aluminium/">Aluminium Scrap</a></li>
+          <li><a href="/scrap/steel/">Steel Scrap</a></li>
+          <li><a href="/scrap/newspaper/">Newspaper Scrap</a></li>
+          <li><a href="/services/old-appliance-scrap/">Old Appliances</a></li>
+          <li><a href="/scrap/electronics/">Electronic Scrap</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Service Areas</p>
+        <ul class="footer-links">
+          <li><a href="/service-areas/byculla/">Byculla</a></li>
+          <li><a href="/service-areas/sandhurst-road/">Sandhurst Road</a></li>
+          <li><a href="/service-areas/mazgaon/">Mazgaon</a></li>
+          <li><a href="/service-areas/dongri/">Dongri</a></li>
+          <li><a href="/service-areas/nagpada/">Nagpada</a></li>
+          <li><a href="/service-areas/mumbai-central/">Mumbai Central</a></li>
+          <li><a href="/service-areas/grant-road/">Grant Road</a></li>
+          <li><a href="/service-areas/">View Areas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Contact Info</p>
+        <ul class="footer-links">
+          <li>
+            <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+          </li>
+          <li>
+            <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer">
+              WhatsApp: {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.emailHref}>{SITE.email}</a>
+          </li>
+          <li style="color:rgba(245,247,242,0.82);font-size:0.9rem;margin-top:6px;">
+            {SITE.locationShort}.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin:0;color:rgba(245,247,242,0.78);">{SITE.copyrightText}</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="/privacy-policy/" style="color:rgba(245,247,242,0.84);">Privacy Policy</a>
+        <a href="/terms-and-conditions/" style="color:rgba(245,247,242,0.84);">Terms and Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

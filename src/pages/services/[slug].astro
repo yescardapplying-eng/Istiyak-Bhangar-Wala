@@ -1,0 +1,166 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { RESIDENTIAL_SERVICES, type ResidentialService } from '@/data/services';
+import { SCRAP_MATERIALS } from '@/data/materials';
+import { VERIFIED_LOCATIONS } from '@/data/locations';
+
+export function getStaticPaths() {
+  return RESIDENTIAL_SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ResidentialService;
+}
+
+const { service } = Astro.props;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: service.title },
+];
+
+const relatedMaterials = SCRAP_MATERIALS.filter((m) =>
+  service.relatedMaterials.includes(m.slug)
+);
+const coveredAreas = VERIFIED_LOCATIONS.slice(0, 6);
+
+const siteOrigin = (Astro.site?.toString() || 'https://example.com').replace(/\/+$/, '');
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.seoDescription,
+  serviceType: 'Residential Scrap Buying',
+  provider: {
+    '@id': `${siteOrigin}/#localbusiness`,
+  },
+  areaServed: 'Near 2 Taki, Sandhurst Road, Byculla, Mumbai (up to 5 km radius)',
+};
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  breadcrumbs={breadcrumbs}
+  schemas={[serviceSchema]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container page-hero--split">
+      <div data-reveal>
+        <span class="eyebrow">Residential Service</span>
+        <h1>{service.title}</h1>
+        <p>{service.intro}</p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a
+            href={whatsappLink(WHATSAPP_MESSAGES.service(service.title))}
+            class="btn btn--whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" data-reveal="scale">
+        <VisualMedia
+          imageKey={service.imageKey}
+          alt={service.imageAlt}
+          label={service.title}
+          widths={[480, 820]}
+          sizes="(max-width: 860px) 100vw, 48vw"
+          priority={true}
+          iconName="home"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container grid grid-2">
+      <article class="card" style="padding:26px;" data-reveal>
+        <h2>Who This Service Suits</h2>
+        <ul style="margin-bottom:0;">
+          {service.audience.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card" style="padding:26px;--reveal-delay:70ms" data-reveal>
+        <h2>Accepted Residential Materials</h2>
+        <ul style="margin-bottom:0;">
+          {service.acceptedItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card" style="padding:26px;" data-reveal>
+        <h2>Collection Coordination Steps</h2>
+        <ol style="margin-bottom:0;">
+          {service.processSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </article>
+
+      <article class="card" style="padding:26px;--reveal-delay:70ms" data-reveal>
+        <h2>Practical Service Details</h2>
+        <ul style="margin-bottom:0;">
+          {service.practicalNotes.map((note) => (
+            <li>{note}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid grid-2">
+      <div data-reveal>
+        <h2>Related Scrap Materials</h2>
+        <ul class="pill-list">
+          {relatedMaterials.map((mat) => (
+            <li>
+              <a href={`/scrap/${mat.slug}/`} class="pill-link">{mat.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal style="--reveal-delay:80ms">
+        <h2>Verified Service Areas</h2>
+        <ul class="pill-list">
+          {coveredAreas.map((loc) => (
+            <li>
+              <a href={`/service-areas/${loc.slug}/`} class="pill-link">{loc.name}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/service-areas/" class="pill-link">View Areas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={service.faqs} idPrefix={`srv-${service.slug}`} surface="offwhite" />
+  <FinalCTA whatsappText={WHATSAPP_MESSAGES.service(service.title)} />
+</BaseLayout>

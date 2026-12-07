@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import GoogleMapSection from '@/components/GoogleMapSection.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { ALL_VERIFIED_NEIGHBOURHOODS } from '@/data/locations';
+import { CONTACT_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Contact Us' },
+];
+---
+
+<BaseLayout
+  title="Contact Us | Istiyak Bhangar Wala — Byculla, Mumbai"
+  description="Call +91 90291 13843, WhatsApp or email istiyakbhangarwala@gmail.com for residential scrap buying near 2 Taki, Sandhurst Road, Byculla, Mumbai."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container page-hero--split">
+      <div data-reveal>
+        <span class="eyebrow">Direct Enquiries Only</span>
+        <h1>Contact Istiyak Bhangar Wala</h1>
+        <p>
+          All residential scrap price enquiries and collection requests are handled directly by phone call, WhatsApp or email—no contact forms needed.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" data-reveal="scale">
+        <VisualMedia
+          imageKey="contact-byculla-street"
+          alt="Illustrative sunlit residential street in South Mumbai Byculla area with apartment balconies and local scrap collection vehicle"
+          widths={[480, 820]}
+          sizes="(max-width: 860px) 100vw, 48vw"
+          priority={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container grid grid-2" style="align-items:stretch;">
+      <article class="card" style="padding:28px;" data-reveal>
+        <h2>Reach Us Directly</h2>
+        <p>
+          Share your Mumbai neighbourhood, floor/lift access and scrap list or photos when contacting us.
+        </p>
+
+        <ul style="list-style:none;padding:0;margin:20px 0;">
+          <li style="margin-bottom:16px;">
+            <strong>Phone Number (Primary):</strong><br />
+            <a href={SITE.phoneHref} style="font-size:1.2rem;font-weight:700;">{SITE.phoneDisplay}</a>
+          </li>
+          <li style="margin-bottom:16px;">
+            <strong>WhatsApp Number:</strong><br />
+            <a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style="font-weight:600;">
+              {SITE.phoneDisplay} (Open WhatsApp)
+            </a>
+          </li>
+          <li style="margin-bottom:16px;">
+            <strong>Email Address:</strong><br />
+            <a href={SITE.emailHref}>{SITE.email}</a>
+          </li>
+          <li style="margin-bottom:0;">
+            <strong>Business Location:</strong><br />
+            <span>{SITE.locationFull}</span>
+          </li>
+        </ul>
+
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+            <Icon name="phone" size={16} />
+            Call Now
+          </a>
+          <a href={SITE.mapDirectionsDefault} class="btn btn--outline btn--sm" target="_blank" rel="noopener noreferrer">
+            <Icon name="map-pin" size={16} />
+            Get Directions
+          </a>
+        </div>
+      </article>
+
+      <GoogleMapSection />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container" data-reveal>
+      <div class="section-header">
+        <span class="eyebrow">5 Km Service Zone</span>
+        <h2>Verified Service Coverage</h2>
+        <p>
+          We serve residential homes, flats and cooperative housing societies within a maximum 5-kilometre radius of Near 2 Taki, Sandhurst Road, Byculla, including:
+        </p>
+      </div>
+      <ul class="pill-list">
+        {ALL_VERIFIED_NEIGHBOURHOODS.map((area) => (
+          <li class="pill-link" style="margin:0;">{area}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FAQSection faqs={CONTACT_FAQS} idPrefix="contact-faq" surface="offwhite" />
+  <FinalCTA heading="Call Us Today" />
+</BaseLayout>

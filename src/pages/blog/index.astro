@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
+import { ALL_BLOGS } from '@/data/blogs';
+import { BLOG_LISTING_FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog' },
+];
+---
+
+<BaseLayout
+  title="Residential Scrap Guides & Blog | Istiyak Bhangar Wala"
+  description="Read 16 detailed Mumbai residential scrap guides covering Byculla, Sandhurst Road, Mazgaon, Dongri, Nagpada, copper, brass, old ACs & pricing factors."
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width:780px;" data-reveal>
+        <span class="eyebrow">16 Residential Guides</span>
+        <h1>Helpful Scrap Articles</h1>
+        <p>
+          Practical, locally relevant guides for Mumbai homeowners and tenants on sorting household scrap, identifying metals, preparing old appliances safely and selling within 5 km of Sandhurst Road and Byculla.
+        </p>
+        <div class="btn-group">
+          <a href={SITE.phoneHref} class="btn btn--primary">
+            <Icon name="phone" size={18} />
+            Call Now
+          </a>
+          <a href={whatsappLink(WHATSAPP_MESSAGES.general)} class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--offwhite">
+    <div class="container">
+      <div class="grid grid-3">
+        {ALL_BLOGS.map((post, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 50}ms`}>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={post.imageKey}
+                alt={post.imageAlt}
+                label={post.category}
+              />
+            </div>
+            <div class="card__body">
+              <span style="font-size:0.78rem;font-weight:600;color:var(--color-green);margin-bottom:6px;">
+                {post.category}
+              </span>
+              <h2 class="card__title" style="font-size:1.15rem;">
+                <a href={`/blog/${post.slug}/`} style="color:inherit;">{post.title}</a>
+              </h2>
+              <p class="card__text">{post.excerpt}</p>
+              <div class="card__actions">
+                <a href={`/blog/${post.slug}/`} class="btn btn--outline btn--sm">
+                  Read More
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={BLOG_LISTING_FAQS} idPrefix="blog-list-faq" surface="white" />
+  <FinalCTA />
+</BaseLayout>
