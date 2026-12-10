@@ -49,7 +49,7 @@ const breadcrumbs = [
       <div class="grid grid-2">
         {RESIDENTIAL_SERVICES.map((srv, idx) => (
           <article class="card" data-reveal style={`--reveal-delay:${(idx % 2) * 60}ms`}>
-            <div class="card__media" style="aspect-ratio:16/9;">
+            <div class="card__media">
               <VisualMedia
                 imageKey={srv.imageKey}
                 alt={srv.imageAlt}

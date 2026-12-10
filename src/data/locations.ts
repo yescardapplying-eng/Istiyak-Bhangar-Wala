@@ -6,6 +6,8 @@ export interface VerifiedLocation {
   title: string; // Max 4-5 words
   seoTitle: string;
   seoDescription: string;
+  imageKey: string;
+  imageAlt: string;
   shortDesc: string;
   areaCharacter: string;
   localContext: string;
@@ -60,6 +62,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Scrap Dealer & Bhangar Wala in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell household scrap, metal, newspapers and old appliances in Byculla East & West to Istiyak Bhangar Wala near 2 Taki, Sandhurst Road. Call +91 90291 13843.',
+    imageKey: 'byculla-mumbai',
+    imageAlt: 'Illustrative street view of Byculla in Mumbai showing residential buildings, street traffic, trees and the Byculla locality signboard',
     shortDesc:
       'Residential scrap buying across Byculla East and Byculla West flats, chawls and cooperative housing societies.',
     areaCharacter: 'Byculla East, Byculla West & Rani Baug Residential Belt',
@@ -109,6 +113,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Bhangar Wala Near 2 Taki, Sandhurst Road, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Local residential scrap buyer based Near 2 Taki, Sandhurst Road, Mumbai. Sell copper, brass, iron, paper and old home appliances. Call +91 90291 13843.',
+    imageKey: 'sandhurst-road-mumbai',
+    imageAlt: 'Illustrative street view of Sandhurst Road in Mumbai showing heritage residential buildings, taxis, trees and the Sandhurst Road signboard',
     shortDesc:
       'Immediate neighbourhood coverage around 2 Taki (Do Tanki), Sandhurst Road, Null Bazaar and adjoining residential lanes.',
     areaCharacter: 'Near 2 Taki (Do Tanki), Sandhurst Road & Immediate Neighbourhoods',
@@ -158,6 +164,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Scrap Dealer & Kabadi Wala in Mazgaon, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Residential scrap buyer serving Mazgaon & Dockyard Road homes within 5 km of Byculla. Sell iron, brass, AC, fridge & newspaper scrap. Call +91 90291 13843.',
+    imageKey: 'mazgaon-mumbai',
+    imageAlt: 'Illustrative street view of Mazgaon in Mumbai featuring residential apartments, local shops, taxis and the Mazgaon signboard',
     shortDesc:
       'Residential scrap buying across Mazgaon gardens, Dockyard Road flats and local cooperative societies.',
     areaCharacter: 'Mazgaon Hill, Dockyard Road & Coastal Residential Societies',
@@ -207,6 +215,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Kabadi Wala & Scrap Buyer in Dongri, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential newspapers, copper, brass, iron and old appliances in Dongri & Umerkhadi to Istiyak Bhangar Wala. Call +91 90291 13843.',
+    imageKey: 'dongri-mumbai',
+    imageAlt: 'Illustrative street view of Dongri in Mumbai showing residential flats, balconies, local street activity and the Dongri signboard',
     shortDesc:
       'Trusted residential scrap buying for Dongri and Umerkhadi flats, apartments and household clearouts.',
     areaCharacter: 'Dongri, Umerkhadi & Adjacent Residential Blocks',
@@ -256,6 +266,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Bhangar Wala & Scrap Buyer in Nagpada, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Residential scrap buyer serving Nagpada & Madanpura flats near Sandhurst Road. Sell metal, appliances, paper & e-waste. Call +91 90291 13843.',
+    imageKey: 'nagpada-mumbai',
+    imageAlt: 'Illustrative street view of Nagpada in Mumbai showing multi-storey residential buildings, taxis and the Nagpada signboard',
     shortDesc:
       'Convenient residential scrap buying for Nagpada and Madanpura homes, flats and housing complexes.',
     areaCharacter: 'Nagpada Junction, Madanpura & Neighbouring Flats',
@@ -305,6 +317,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Mumbai Central | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential scrap, old ACs, fridges, metal & newspapers in Mumbai Central and Agripada. Within 5 km of Byculla. Call +91 90291 13843.',
+    imageKey: 'mumbai-central',
+    imageAlt: 'Illustrative view of Mumbai Central railway station exterior with black-and-yellow taxis, pedestrians and nearby residential towers',
     shortDesc:
       'Doorstep residential scrap coordination for Mumbai Central and Agripada apartments and housing societies.',
     areaCharacter: 'Mumbai Central Residential Towers, Agripada & Nearby Flats',
@@ -354,6 +368,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Bhendi Bazaar, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential brass, copper, appliances & raddi in Bhendi Bazaar & Mohammed Ali Road. Near 2 Taki, Sandhurst Road. Call +91 90291 13843.',
+    imageKey: 'bhendi-bazaar-mumbai',
+    imageAlt: 'Illustrative street view of Bhendi Bazaar in Mumbai with heritage balconies, local shops, pedestrians and the Bhendi Bazaar signboard',
     shortDesc:
       'Quick residential scrap buying for flats and modern redeveloped towers in Bhendi Bazaar and Mohammed Ali Road.',
     areaCharacter: 'Bhendi Bazaar, Mohammed Ali Road & Redevelopment Towers',
@@ -403,6 +419,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Grant Road & Khetwadi | Istiyak Bhangar Wala',
     seoDescription:
       'Trusted residential scrap buyer for Grant Road & Khetwadi homes within 5 km of Byculla. Sell utensils, metal, books & appliances. Call +91 90291 13843.',
+    imageKey: 'grant-road-mumbai',
+    imageAlt: 'Illustrative street view of Grant Road in Mumbai showing the railway station entrance, footbridge, red bus, taxis and residential buildings',
     shortDesc:
       'Residential scrap buying for heritage flats, cooperative societies and homes in Grant Road and Khetwadi.',
     areaCharacter: 'Grant Road East/West, Khetwadi & Heritage Residential Colonies',
@@ -452,6 +470,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Girgaon & Charni Road | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential raddi, utensils, metal & old appliances in Girgaon & Charni Road. Within 5 km of Sandhurst Road. Call +91 90291 13843.',
+    imageKey: 'girgaon-mumbai',
+    imageAlt: 'Illustrative street view of Girgaon in Mumbai showing heritage residential buildings, temple entrance, taxi and the Girgaon signboard',
     shortDesc:
       'Residential scrap collection for Girgaon and Charni Road homes, wadis and apartment buildings.',
     areaCharacter: 'Girgaon, Charni Road & Traditional Residential Wadis',
@@ -501,6 +521,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Bhuleshwar & Kalbadevi | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential metal, brass, copper, paper & appliances in Bhuleshwar & Kalbadevi. Near Sandhurst Road. Call +91 90291 13843.',
+    imageKey: 'bhuleshwar-mumbai',
+    imageAlt: 'Illustrative street view of Bhuleshwar in Mumbai showing traditional multi-storey residential buildings, flower stalls and bustling market lane',
     shortDesc:
       'Residential scrap buying for upper-floor flats and family homes in Bhuleshwar and Kalbadevi.',
     areaCharacter: 'Bhuleshwar, Kalbadevi & CP Tank Residential Flats',
@@ -550,6 +572,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Chinchpokli & Jacob Circle | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential metal, appliances, newspapers and mixed bhangar in Chinchpokli & Jacob Circle. Within 5 km of Byculla. Call +91 90291 13843.',
+    imageKey: 'chinchpokli-mumbai',
+    imageAlt: 'Illustrative street view of Chinchpokli railway station entrance in Mumbai with residential buildings, buses, taxis and footbridge',
     shortDesc:
       'Residential scrap buying for Chinchpokli and Jacob Circle (Saat Rasta) flats and housing complexes.',
     areaCharacter: 'Chinchpokli, Jacob Circle (Saat Rasta) & Adjacent Complexes',
@@ -599,6 +623,8 @@ export const VERIFIED_LOCATIONS: VerifiedLocation[] = [
     seoTitle: 'Residential Scrap Buyer in Mahalaxmi, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old appliances, electronics, metal & paper scrap in Mahalaxmi flats within 5 km of Byculla. Call +91 90291 13843 for rates.',
+    imageKey: 'mahalaxmi-mumbai',
+    imageAlt: 'Illustrative street view of Mahalaxmi railway station and Station Road in Mumbai with high-rise residential towers and pedestrian bridge',
     shortDesc:
       'Residential scrap buying for Mahalaxmi apartments and high-rise societies within our 5 km zone.',
     areaCharacter: 'Mahalaxmi Residential Towers & Cooperative Societies',

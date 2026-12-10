@@ -12,6 +12,9 @@ import { SCRAP_MATERIALS } from '@/data/materials';
 import { RESIDENTIAL_SERVICES } from '@/data/services';
 import { VERIFIED_LOCATIONS } from '@/data/locations';
 import { ALL_BLOGS } from '@/data/blogs';
+import { getGeneratedImage } from '@/utils/images';
+
+const heroImg = getGeneratedImage('residential-scrap-buyer-byculla-mumbai');
 
 const featuredMaterialSlugs = [
   'copper',
@@ -138,6 +141,7 @@ const whyChooseUs = [
 <BaseLayout
   title="Scrap Dealer in Byculla | Istiyak Bhangar Wala"
   description="Sell household scrap, metal and old appliances to Istiyak Bhangar Wala near 2 Taki, Sandhurst Road, Byculla. Call +91 90291 13843 for prices."
+  ogImage={heroImg?.src}
 >
   <!-- Section 2: Hero -->
   <section class="hero">
@@ -171,9 +175,9 @@ const whyChooseUs = [
 
       <div class="hero-media" data-reveal="scale" style="--reveal-delay:120ms">
         <VisualMedia
-          imageKey="hero-residential-scrap"
-          alt="Residential scrap collector with digital weighing scale, tied newspapers, copper wire, brass taps, steel utensils and old AC outside a Mumbai housing society"
-          widths={[480, 820, 1200]}
+          imageKey="residential-scrap-buyer-byculla-mumbai"
+          alt="Old metal cupboard, sewing machine, standing fan, water motor, copper wire coil, brass taps, aluminium channels and assorted household metal scrap"
+          widths={[480, 800, 1024]}
           sizes="(max-width: 900px) 100vw, 50vw"
           priority={true}
         />
@@ -267,32 +271,41 @@ const whyChooseUs = [
 
       <div class="grid grid-3">
         {priceListMaterials.map((item, idx) => (
-          <article class="card" style={`padding:20px;--reveal-delay:${(idx % 3) * 45}ms`} data-reveal>
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">
-              <h3 style="margin:0;font-size:1.08rem;">
-                <a href={`/scrap/${item.slug}/`} style="color:var(--color-charcoal);">{item.title}</a>
-              </h3>
-              <span
-                style="font-size:0.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--color-green-tint);color:var(--color-green);white-space:nowrap;"
-              >
-                {item.category}
-              </span>
+          <article class="card" style={`--reveal-delay:${(idx % 3) * 45}ms`} data-reveal>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={item.imageKey}
+                alt={item.imageAlt}
+                label={item.title}
+              />
             </div>
-            <p style="font-size:0.9rem;margin-bottom:14px;flex:1;">{item.shortDesc}</p>
-            <div class="card__actions">
-              <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
-                <Icon name="phone" size={15} />
-                Ask Price
-              </a>
-              <a
-                href={whatsappLink(WHATSAPP_MESSAGES.material(item.title))}
-                class="btn btn--whatsapp btn--sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="whatsapp" size={15} />
-                WhatsApp Us
-              </a>
+            <div class="card__body">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:1.08rem;">
+                  <a href={`/scrap/${item.slug}/`} style="color:var(--color-charcoal);">{item.title}</a>
+                </h3>
+                <span
+                  style="font-size:0.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--color-green-tint);color:var(--color-green);white-space:nowrap;"
+                >
+                  {item.category}
+                </span>
+              </div>
+              <p class="card__text">{item.shortDesc}</p>
+              <div class="card__actions">
+                <a href={SITE.phoneHref} class="btn btn--primary btn--sm">
+                  <Icon name="phone" size={15} />
+                  Ask Price
+                </a>
+                <a
+                  href={whatsappLink(WHATSAPP_MESSAGES.material(item.title))}
+                  class="btn btn--whatsapp btn--sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={15} />
+                  WhatsApp Us
+                </a>
+              </div>
             </div>
           </article>
         ))}
@@ -379,11 +392,11 @@ const whyChooseUs = [
   <!-- Section 8: About Our Business -->
   <section class="section section--offwhite" aria-labelledby="about-heading">
     <div class="container hero-grid">
-      <div class="hero-media" data-reveal="scale">
+      <div class="hero-media hero-media--natural" data-reveal="scale">
         <VisualMedia
-          imageKey="about-scrap-collection"
-          alt="Illustrative residential scrap sorting and digital scale weighing outside a sunlit Mumbai housing apartment gate"
-          widths={[480, 820]}
+          imageKey="local-bhangar-shop-interior"
+          alt="Local Indian scrap shop interior with digital weighing scale, copper wire, brass fittings, aluminium channels and sorted household scrap materials"
+          widths={[480, 800, 1024]}
           sizes="(max-width: 900px) 100vw, 48vw"
         />
       </div>
@@ -447,20 +460,30 @@ const whyChooseUs = [
 
       <div class="grid grid-3">
         {featuredLocations.map((loc, idx) => (
-          <article class="card" style={`padding:22px;--reveal-delay:${(idx % 3) * 55}ms`} data-reveal>
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-              <span style="color:var(--color-green);">
-                <Icon name="map-pin" size={20} />
-              </span>
-              <h3 style="margin:0;font-size:1.12rem;">
-                <a href={`/service-areas/${loc.slug}/`} style="color:var(--color-charcoal);">{loc.title}</a>
-              </h3>
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 55}ms`}>
+            <div class="card__media" style="aspect-ratio:16/9;">
+              <VisualMedia
+                imageKey={loc.imageKey}
+                alt={loc.imageAlt}
+                label={loc.name}
+                iconName="map-pin"
+              />
             </div>
-            <p class="card__text">{loc.shortDesc}</p>
-            <div class="card__actions">
-              <a href={`/service-areas/${loc.slug}/`} class="btn btn--outline btn--sm">
-                View Details
-              </a>
+            <div class="card__body">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                <span style="color:var(--color-green);flex-shrink:0;">
+                  <Icon name="map-pin" size={18} />
+                </span>
+                <h3 class="card__title" style="margin:0;font-size:1.12rem;">
+                  <a href={`/service-areas/${loc.slug}/`} style="color:var(--color-charcoal);">{loc.title}</a>
+                </h3>
+              </div>
+              <p class="card__text">{loc.shortDesc}</p>
+              <div class="card__actions">
+                <a href={`/service-areas/${loc.slug}/`} class="btn btn--outline btn--sm">
+                  View Details
+                </a>
+              </div>
             </div>
           </article>
         ))}
@@ -489,7 +512,7 @@ const whyChooseUs = [
       <div class="grid grid-3">
         {featuredBlogs.map((post, idx) => (
           <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 60}ms`}>
-            <div class="card__media">
+            <div class="card__media" style="aspect-ratio:16/9;">
               <VisualMedia
                 imageKey={post.imageKey}
                 alt={post.imageAlt}
@@ -536,9 +559,18 @@ const whyChooseUs = [
       </div>
 
       <div class="grid grid-2" style="align-items:stretch;">
-        <div class="card" style="padding:28px;justify-content:space-between;" data-reveal>
-          <div>
-            <h3>Direct Contact Details</h3>
+        <div class="card" style="justify-content:space-between;" data-reveal>
+          <div class="card__media" style="aspect-ratio:16/9;">
+            <VisualMedia
+              imageKey="residential-scrap-collection-street"
+              alt="Residential Mumbai street with old metal cupboard, AC outdoor unit, electric motor, wires and refrigerator outside a local scrap shop"
+              widths={[480, 800, 1024]}
+              sizes="(max-width: 900px) 100vw, 48vw"
+            />
+          </div>
+          <div style="padding:24px 28px 28px;display:flex;flex-direction:column;flex:1;justify-content:space-between;">
+            <div>
+              <h3>Direct Contact Details</h3>
             <p>
               Speak directly with us to check residential scrap buying rates or arrange home pickup within 5 km of Sandhurst Road and Byculla.
             </p>
@@ -589,6 +621,7 @@ const whyChooseUs = [
               <Icon name="map-pin" size={18} />
               Get Directions
             </a>
+          </div>
           </div>
         </div>
 

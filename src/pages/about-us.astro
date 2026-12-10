@@ -7,6 +7,9 @@ import FAQSection from '@/components/FAQSection.astro';
 import FinalCTA from '@/components/FinalCTA.astro';
 import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
 import { ABOUT_FAQS } from '@/data/faqs';
+import { getGeneratedImage } from '@/utils/images';
+
+const aboutImg = getGeneratedImage('local-bhangar-shop-interior');
 
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -17,6 +20,7 @@ const breadcrumbs = [
 <BaseLayout
   title="About Us | Istiyak Bhangar Wala — Byculla, Mumbai"
   description="Learn about Istiyak Bhangar Wala, a local residential scrap buyer near 2 Taki, Sandhurst Road, Byculla serving homes within 5 km in Mumbai."
+  ogImage={aboutImg?.src}
   breadcrumbs={breadcrumbs}
 >
   <Breadcrumbs items={breadcrumbs} />
@@ -41,11 +45,11 @@ const breadcrumbs = [
         </div>
       </div>
 
-      <div class="hero-media" data-reveal="scale">
+      <div class="hero-media hero-media--natural" data-reveal="scale">
         <VisualMedia
-          imageKey="about-scrap-collection"
-          alt="Illustrative residential scrap weighing and sorting scene outside a sunlit Mumbai apartment gate"
-          widths={[480, 820]}
+          imageKey="local-bhangar-shop-interior"
+          alt="Local Indian scrap shop interior with digital weighing scale, copper wire, brass fittings, aluminium channels and sorted household scrap materials"
+          widths={[480, 800, 1024]}
           sizes="(max-width: 860px) 100vw, 48vw"
           priority={true}
         />

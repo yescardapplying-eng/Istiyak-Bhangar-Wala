@@ -9,6 +9,9 @@ import FinalCTA from '@/components/FinalCTA.astro';
 import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
 import { ALL_VERIFIED_NEIGHBOURHOODS } from '@/data/locations';
 import { CONTACT_FAQS } from '@/data/faqs';
+import { getGeneratedImage } from '@/utils/images';
+
+const contactImg = getGeneratedImage('residential-scrap-collection-street');
 
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -19,6 +22,7 @@ const breadcrumbs = [
 <BaseLayout
   title="Contact Us | Istiyak Bhangar Wala — Byculla, Mumbai"
   description="Call +91 90291 13843, WhatsApp or email istiyakbhangarwala@gmail.com for residential scrap buying near 2 Taki, Sandhurst Road, Byculla, Mumbai."
+  ogImage={contactImg?.src}
   breadcrumbs={breadcrumbs}
 >
   <Breadcrumbs items={breadcrumbs} />
@@ -43,11 +47,11 @@ const breadcrumbs = [
         </div>
       </div>
 
-      <div class="hero-media" data-reveal="scale">
+      <div class="hero-media hero-media--16x9" data-reveal="scale">
         <VisualMedia
-          imageKey="contact-byculla-street"
-          alt="Illustrative sunlit residential street in South Mumbai Byculla area with apartment balconies and local scrap collection vehicle"
-          widths={[480, 820]}
+          imageKey="residential-scrap-collection-street"
+          alt="Residential Mumbai street with old metal cupboard, AC outdoor unit, electric motor, wires and refrigerator outside a local scrap shop"
+          widths={[480, 800, 1024]}
           sizes="(max-width: 860px) 100vw, 48vw"
           priority={true}
         />

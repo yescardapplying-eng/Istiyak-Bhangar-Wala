@@ -10,6 +10,7 @@ import { ALL_BLOGS, type BlogPost } from '@/data/blogs';
 import { SCRAP_MATERIALS } from '@/data/materials';
 import { RESIDENTIAL_SERVICES } from '@/data/services';
 import { VERIFIED_LOCATIONS } from '@/data/locations';
+import { getGeneratedImage } from '@/utils/images';
 
 export function getStaticPaths() {
   return ALL_BLOGS.map((post) => ({
@@ -41,6 +42,7 @@ const relatedLocations = VERIFIED_LOCATIONS.filter((l) =>
 const relatedBlogs = ALL_BLOGS.filter((b) =>
   post.relatedBlogSlugs.includes(b.slug)
 );
+const blogImg = getGeneratedImage(post.imageKey);
 
 const siteOrigin = (Astro.site?.toString() || 'https://example.com').replace(/\/+$/, '');
 const blogSchema = {
@@ -48,6 +50,7 @@ const blogSchema = {
   '@type': 'BlogPosting',
   headline: post.title,
   description: post.seoDescription,
+  ...(blogImg ? { image: `${siteOrigin}${blogImg.src}` } : {}),
   author: {
     '@type': 'Organization',
     name: SITE.name,
@@ -62,6 +65,7 @@ const blogSchema = {
 <BaseLayout
   title={post.seoTitle}
   description={post.seoDescription}
+  ogImage={blogImg?.src}
   breadcrumbs={breadcrumbs}
   schemas={[blogSchema]}
 >
@@ -85,12 +89,12 @@ const blogSchema = {
         </div>
       </div>
 
-      <div class="hero-media" data-reveal="scale">
+      <div class="hero-media hero-media--16x9" data-reveal="scale">
         <VisualMedia
           imageKey={post.imageKey}
           alt={post.imageAlt}
           label={post.title}
-          widths={[480, 820]}
+          widths={[480, 800, 1024]}
           sizes="(max-width: 860px) 100vw, 48vw"
           priority={true}
         />
@@ -178,16 +182,25 @@ const blogSchema = {
       <h2 style="font-size:1.35rem;">Related Scrap Articles</h2>
       <div class="grid grid-3">
         {relatedBlogs.map((rb) => (
-          <article class="card" style="padding:20px;">
-            <span style="font-size:0.78rem;font-weight:600;color:var(--color-green);margin-bottom:6px;">
-              {rb.category}
-            </span>
-            <h3 class="card__title">
-              <a href={`/blog/${rb.slug}/`} style="color:inherit;">{rb.title}</a>
-            </h3>
-            <p class="card__text">{rb.excerpt}</p>
-            <div class="card__actions">
-              <a href={`/blog/${rb.slug}/`} class="btn btn--outline btn--sm">Read More</a>
+          <article class="card">
+            <div class="card__media" style="aspect-ratio:16/9;">
+              <VisualMedia
+                imageKey={rb.imageKey}
+                alt={rb.imageAlt}
+                label={rb.category}
+              />
+            </div>
+            <div class="card__body">
+              <span style="font-size:0.78rem;font-weight:600;color:var(--color-green);margin-bottom:6px;">
+                {rb.category}
+              </span>
+              <h3 class="card__title">
+                <a href={`/blog/${rb.slug}/`} style="color:inherit;">{rb.title}</a>
+              </h3>
+              <p class="card__text">{rb.excerpt}</p>
+              <div class="card__actions">
+                <a href={`/blog/${rb.slug}/`} class="btn btn--outline btn--sm">Read More</a>
+              </div>
             </div>
           </article>
         ))}

@@ -1,5 +1,5 @@
 ---
-import { SITE } from '@/data/site';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -149,30 +149,40 @@ const areaLinks = [
       <Icon name="menu" size={22} />
     </button>
   </div>
-
-  <div
-    id="mobile-nav-drawer"
-    class="mobile-nav-drawer"
-    aria-hidden="true"
-    data-mobile-nav-drawer
-  >
-    <nav aria-label="Mobile navigation">
-      <ul class="mobile-nav-list">
-        <li><a href="/" class:list={['mobile-nav-link', { 'is-active': isActive('/') }]}>Home</a></li>
-        <li><a href="/about-us/" class:list={['mobile-nav-link', { 'is-active': isActive('/about-us/') }]}>About</a></li>
-        <li><a href="/what-we-buy/" class:list={['mobile-nav-link', { 'is-active': isActive('/what-we-buy/') }]}>What We Buy</a></li>
-        <li><a href="/scrap-prices/" class:list={['mobile-nav-link', { 'is-active': isActive('/scrap-prices/') }]}>Scrap Prices</a></li>
-        <li><a href="/services/" class:list={['mobile-nav-link', { 'is-active': isActive('/services/') }]}>Services</a></li>
-        <li><a href="/service-areas/" class:list={['mobile-nav-link', { 'is-active': isActive('/service-areas/') }]}>Service Areas</a></li>
-        <li><a href="/blog/" class:list={['mobile-nav-link', { 'is-active': isActive('/blog/') }]}>Blog</a></li>
-        <li><a href="/contact-us/" class:list={['mobile-nav-link', { 'is-active': isActive('/contact-us/') }]}>Contact</a></li>
-      </ul>
-      <div class="btn-group">
-        <a href={SITE.phoneHref} class="btn btn--primary" style="width:100%;">
-          <Icon name="phone" size={18} />
-          Call Now
-        </a>
-      </div>
-    </nav>
-  </div>
 </header>
+
+<div
+  id="mobile-nav-drawer"
+  class="mobile-nav-drawer"
+  aria-hidden="true"
+  data-mobile-nav-drawer
+>
+  <nav aria-label="Mobile navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="/" class:list={['mobile-nav-link', { 'is-active': isActive('/') }]}>Home</a></li>
+      <li><a href="/about-us/" class:list={['mobile-nav-link', { 'is-active': isActive('/about-us/') }]}>About</a></li>
+      <li><a href="/what-we-buy/" class:list={['mobile-nav-link', { 'is-active': isActive('/what-we-buy/') }]}>What We Buy</a></li>
+      <li><a href="/scrap-prices/" class:list={['mobile-nav-link', { 'is-active': isActive('/scrap-prices/') }]}>Scrap Prices</a></li>
+      <li><a href="/services/" class:list={['mobile-nav-link', { 'is-active': isActive('/services/') }]}>Services</a></li>
+      <li><a href="/service-areas/" class:list={['mobile-nav-link', { 'is-active': isActive('/service-areas/') }]}>Service Areas</a></li>
+      <li><a href="/blog/" class:list={['mobile-nav-link', { 'is-active': isActive('/blog/') }]}>Blog</a></li>
+      <li><a href="/contact-us/" class:list={['mobile-nav-link', { 'is-active': isActive('/contact-us/') }]}>Contact</a></li>
+    </ul>
+    <div class="btn-group" style="flex-direction:column;">
+      <a href={SITE.phoneHref} class="btn btn--primary" style="width:100%;">
+        <Icon name="phone" size={18} />
+        Call Now
+      </a>
+      <a
+        href={whatsappLink(WHATSAPP_MESSAGES.general)}
+        class="btn btn--whatsapp"
+        style="width:100%;"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="whatsapp" size={18} />
+        WhatsApp Us
+      </a>
+    </div>
+  </nav>
+</div>

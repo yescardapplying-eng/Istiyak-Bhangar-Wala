@@ -9,6 +9,7 @@ import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
 import { RESIDENTIAL_SERVICES, type ResidentialService } from '@/data/services';
 import { SCRAP_MATERIALS } from '@/data/materials';
 import { VERIFIED_LOCATIONS } from '@/data/locations';
+import { getGeneratedImage } from '@/utils/images';
 
 export function getStaticPaths() {
   return RESIDENTIAL_SERVICES.map((service) => ({
@@ -32,6 +33,7 @@ const relatedMaterials = SCRAP_MATERIALS.filter((m) =>
   service.relatedMaterials.includes(m.slug)
 );
 const coveredAreas = VERIFIED_LOCATIONS.slice(0, 6);
+const serviceImg = getGeneratedImage(service.imageKey);
 
 const siteOrigin = (Astro.site?.toString() || 'https://example.com').replace(/\/+$/, '');
 const serviceSchema = {
@@ -40,6 +42,7 @@ const serviceSchema = {
   name: service.title,
   description: service.seoDescription,
   serviceType: 'Residential Scrap Buying',
+  ...(serviceImg ? { image: `${siteOrigin}${serviceImg.src}` } : {}),
   provider: {
     '@id': `${siteOrigin}/#localbusiness`,
   },
@@ -50,6 +53,7 @@ const serviceSchema = {
 <BaseLayout
   title={service.seoTitle}
   description={service.seoDescription}
+  ogImage={serviceImg?.src}
   breadcrumbs={breadcrumbs}
   schemas={[serviceSchema]}
 >
@@ -78,12 +82,12 @@ const serviceSchema = {
         </div>
       </div>
 
-      <div class="hero-media" data-reveal="scale">
+      <div class="hero-media hero-media--4x3" data-reveal="scale">
         <VisualMedia
           imageKey={service.imageKey}
           alt={service.imageAlt}
           label={service.title}
-          widths={[480, 820]}
+          widths={[480, 800, 1024]}
           sizes="(max-width: 860px) 100vw, 48vw"
           priority={true}
           iconName="home"

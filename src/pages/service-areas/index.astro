@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
+import VisualMedia from '@/components/VisualMedia.astro';
 import GoogleMapSection from '@/components/GoogleMapSection.astro';
 import FAQSection from '@/components/FAQSection.astro';
 import FinalCTA from '@/components/FinalCTA.astro';
@@ -60,20 +61,30 @@ const breadcrumbs = [
 
       <div class="grid grid-3">
         {VERIFIED_LOCATIONS.map((loc, idx) => (
-          <article class="card" style={`padding:22px;--reveal-delay:${(idx % 3) * 45}ms`} data-reveal>
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-              <span style="color:var(--color-green);">
-                <Icon name="map-pin" size={20} />
-              </span>
-              <h3 style="margin:0;font-size:1.12rem;">
-                <a href={`/service-areas/${loc.slug}/`} style="color:var(--color-charcoal);">{loc.title}</a>
-              </h3>
+          <article class="card" data-reveal style={`--reveal-delay:${(idx % 3) * 45}ms`}>
+            <div class="card__media" style="aspect-ratio:16/9;">
+              <VisualMedia
+                imageKey={loc.imageKey}
+                alt={loc.imageAlt}
+                label={loc.name}
+                iconName="map-pin"
+              />
             </div>
-            <p class="card__text">{loc.shortDesc}</p>
-            <div class="card__actions">
-              <a href={`/service-areas/${loc.slug}/`} class="btn btn--outline btn--sm">
-                View Details
-              </a>
+            <div class="card__body">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                <span style="color:var(--color-green);flex-shrink:0;">
+                  <Icon name="map-pin" size={18} />
+                </span>
+                <h3 class="card__title" style="margin:0;font-size:1.12rem;">
+                  <a href={`/service-areas/${loc.slug}/`} style="color:var(--color-charcoal);">{loc.title}</a>
+                </h3>
+              </div>
+              <p class="card__text">{loc.shortDesc}</p>
+              <div class="card__actions">
+                <a href={`/service-areas/${loc.slug}/`} class="btn btn--outline btn--sm">
+                  View Details
+                </a>
+              </div>
             </div>
           </article>
         ))}

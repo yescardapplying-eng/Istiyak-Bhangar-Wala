@@ -29,8 +29,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Iron Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential iron (loha) scrap near 2 Taki, Sandhurst Road and Byculla within 5 km. Call +91 90291 13843 for current iron scrap buying rates.',
-    imageKey: 'scrap-iron',
-    imageAlt: 'Sorted residential iron scrap including household rods, old bed frame and iron pipes',
+    imageKey: 'iron-scrap-metal',
+    imageAlt: 'Discarded iron pipes, rusted metal rods, flat plates and old iron sheets',
     shortDesc: 'Household iron rods, old window grills, metal trunks, bed frames and domestic iron fittings.',
     intro:
       'Iron scrap (commonly called loha bhangar) is one of the heaviest materials cleared during residential repairs, home decluttering and balcony upgrades in Mumbai. Istiyak Bhangar Wala buys clean and moderately weathered household iron items directly from flats and societies within 5 km of Sandhurst Road and Byculla.',
@@ -86,8 +86,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Copper Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential copper (tamba) wire, AC pipes and copper utensils near Sandhurst Road & Byculla. Call +91 90291 13843 for current copper scrap rates.',
-    imageKey: 'scrap-copper',
-    imageAlt: 'Clean coiled residential copper wires and copper tubing arranged for scrap weighing',
+    imageKey: 'copper-tamba-scrap',
+    imageAlt: 'Used copper wire coils, oxidized copper pipes, fittings and motor windings',
     shortDesc: 'Bright household copper wire, AC copper tubing, plumbing pipes and old copper vessels.',
     intro:
       'Copper scrap (tamba bhangar) is among the highest-value metals found in Indian homes during rewiring, AC replacement or kitchen clearance. Istiyak Bhangar Wala inspects and weighs residential copper separately using digital scales so households near Byculla and Sandhurst Road receive transparent category valuation.',
@@ -143,8 +143,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Brass Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential brass (pital) taps, valves, padlocks and utensils near 2 Taki, Sandhurst Road, Byculla. Call +91 90291 13843 for rates.',
-    imageKey: 'scrap-brass',
-    imageAlt: 'Old Indian residential brass water taps, plumbing valves and brass utensils',
+    imageKey: 'brass-pital-scrap',
+    imageAlt: 'Old brass water taps, tarnished plumbing valves and discarded brass utensils',
     shortDesc: 'Old brass bathroom taps, plumbing valves, padlocks, lamps and brass kitchen vessels.',
     intro:
       'Brass scrap (pital bhangar) frequently turns up when Mumbai homes replace bathroom plumbing fixtures or clear older kitchen trunks. Istiyak Bhangar Wala buys all residential brass hardware and utensils within 5 km of Sandhurst Road and Byculla.',
@@ -199,8 +199,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Aluminium Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential aluminium utensils, sliding window frames and pressure cookers near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-aluminium',
-    imageAlt: 'Clean residential aluminium sliding window channels and old household aluminium cookware',
+    imageKey: 'aluminium-scrap',
+    imageAlt: 'Used aluminium sliding window frames, metal channels and discarded aluminium cookware',
     shortDesc: 'Old aluminium pressure cookers, kadhais, sliding window channels, ladders and foil trays.',
     intro:
       'Lightweight yet valuable, aluminium scrap appears in every Indian household—from worn-out pressure cookers and patilas to sliding window sections removed during flat renovation. Istiyak Bhangar Wala buys residential aluminium scrap cleanly across Byculla and nearby neighbourhoods.',
@@ -255,8 +255,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Steel Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential steel racks, pipes, frames and household steel scrap near Sandhurst Road & Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-steel',
-    imageAlt: 'Residential steel storage racks, rods and household steel frame scrap',
+    imageKey: 'steel-scrap-metal',
+    imageAlt: 'Discarded steel sheets, metal panels, drums and household steel frames',
     shortDesc: 'Household steel racks, pipe furniture, cloth stands, metal frames and mild steel items.',
     intro:
       'Residential steel scrap—covering mild steel furniture frames, slotted-angle shoe racks, pipe cots and domestic fixtures—takes up significant space once worn out. Istiyak Bhangar Wala buys household steel items from homes within 5 km of Byculla and Sandhurst Road.',
@@ -312,8 +312,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Stainless Steel Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential stainless steel utensils, sinks and kitchenware near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-stainless-steel',
-    imageAlt: 'Stack of old Indian stainless steel kitchen plates, vessels and bowls ready for scrap sale',
+    imageKey: 'stainless-steel-scrap',
+    imageAlt: 'Old stainless steel pipes, double-bowl kitchen sink, railings, drums and pots',
     shortDesc: 'Old stainless steel kitchen vessels, thalis, dabbas, kitchen sinks and SS racks.',
     intro:
       'Stainless steel (SS) scrap from kitchens—such as dented patilas, old thalis, tiffin boxes, thermos flasks and replaced kitchen sinks—is distinct from ordinary iron and mild steel. Istiyak Bhangar Wala weighs clean residential stainless steel separately across our 5 km Mumbai coverage zone.',
@@ -368,8 +368,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Newspaper (Raddi) Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old newspapers (raddi) in Byculla, Sandhurst Road, Dongri & Mazgaon within 5 km. Call +91 90291 13843 for today’s raddi rate.',
-    imageKey: 'scrap-newspaper',
-    imageAlt: 'Neatly stacked twine-tied bundles of old Indian newspapers in natural light',
+    imageKey: 'old-newspaper-raddi-scrap',
+    imageAlt: 'Tied bundles of old Indian newspapers, stacked notebooks and folded cardboard',
     shortDesc: 'Monthly stacks of clean, dry English, Hindi, Marathi and Urdu household newspapers.',
     intro:
       'Old newspapers (raddi) are the most frequent residential scrap item in Mumbai flats. Whether you collect two months of daily papers or are clearing a loft stacked over the year, Istiyak Bhangar Wala buys dry, bundled newspapers across Byculla, Sandhurst Road, Dongri, Mazgaon and nearby neighbourhoods.',
@@ -423,8 +423,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Books & Paper Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old school books, notebooks, magazines and home paper scrap near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-paper',
-    imageAlt: 'Sorted stacks of old residential textbooks, notebooks and magazines tied for recycling',
+    imageKey: 'books-and-paper-scrap',
+    imageAlt: 'Stacked old textbooks, school notebooks and tied bundles of waste paper',
     shortDesc: 'Old school textbooks, college notes, spiral notebooks, magazines and home study paper.',
     intro:
       'After academic exams or spring cleaning, families end up with stacks of old textbooks, used notebooks, guidebooks and magazines. Istiyak Bhangar Wala buys clean household books and paper scrap within 5 km of 2 Taki, Sandhurst Road and Byculla.',
@@ -479,8 +479,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Cardboard Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell flattened household corrugated cardboard boxes and moving cartons near Sandhurst Road & Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-cardboard',
-    imageAlt: 'Flattened and neatly tied brown corrugated household cardboard boxes',
+    imageKey: 'cardboard-carton-scrap',
+    imageAlt: 'Flattened and strapped stacks of brown corrugated cardboard boxes',
     shortDesc: 'Online delivery cartons, appliance packaging boxes, shifting cartons and brown board.',
     intro:
       'E-commerce deliveries, new appliance boxes and flat-shifting cartons leave stacks of corrugated cardboard (puttha) occupying balcony corners. Istiyak Bhangar Wala buys dry, flattened residential cardboard scrap within 5 km of Byculla and Sandhurst Road.',
@@ -535,8 +535,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Household Plastic Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell clean residential plastic buckets, tubs, chairs, drums and bottles near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-plastic',
-    imageAlt: 'Sorted clean residential plastic buckets, tubs, storage containers and bottles',
+    imageKey: 'household-plastic-scrap',
+    imageAlt: 'Discarded household plastic bottles, cracked plastic buckets, tubs and crates',
     shortDesc: 'Broken plastic buckets, tubs, stools, storage drums, toys and clean domestic bottles.',
     intro:
       'Cracked bathroom buckets, broken plastic chairs, faded storage tubs and empty household drums clutter balconies quickly. Istiyak Bhangar Wala buys sorted domestic hard and rigid plastic scrap from homes within 5 km of Byculla and Sandhurst Road.',
@@ -591,8 +591,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old AC Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old split AC or window AC scrap near 2 Taki, Sandhurst Road and Byculla within 5 km. Call +91 90291 13843 for AC scrap evaluation.',
-    imageKey: 'scrap-ac',
-    imageAlt: 'Old uninstalled residential split AC indoor and outdoor units ready for scrap collection',
+    imageKey: 'old-ac-scrap',
+    imageAlt: 'Old split AC indoor and outdoor condenser units, compressor and copper coils',
     shortDesc: 'Uninstalled residential split ACs, window ACs and old outdoor condenser units.',
     intro:
       'Upgrading a noisy window AC or non-working split air conditioner in a Mumbai flat leaves a heavy indoor/outdoor unit behind. Istiyak Bhangar Wala buys old residential AC scrap across Byculla, Sandhurst Road, Mazgaon, Nagpada and nearby localities within 5 km.',
@@ -647,8 +647,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Refrigerator Scrap Buyer in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old single-door or double-door refrigerator scrap in Mumbai within 5 km of Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-refrigerator',
-    imageAlt: 'Old domestic single-door refrigerator prepared cleanly for residential scrap pickup',
+    imageKey: 'old-refrigerator-scrap',
+    imageAlt: 'Discarded single-door and double-door household refrigerators with worn metal bodies',
     shortDesc: 'Old single-door, double-door and mini residential refrigerators in any working condition.',
     intro:
       'A broken or rusted household fridge occupies valuable kitchen or corridor space in Mumbai apartments. Istiyak Bhangar Wala buys old residential refrigerators from homes within 5 km of Near 2 Taki, Sandhurst Road and Byculla.',
@@ -703,8 +703,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Washing Machine Scrap Buyer in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old semi-automatic, top-load or front-load washing machine scrap within 5 km of Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-washing-machine',
-    imageAlt: 'Old residential top-load washing machine placed neatly for household scrap evaluation',
+    imageKey: 'washing-machine-scrap',
+    imageAlt: 'Discarded top-load, semi-automatic and front-load washing machines',
     shortDesc: 'Semi-automatic, top-load and front-load residential washing machines.',
     intro:
       'Broken motors, rusted metal drums or outdated semi-automatic washing machines are difficult for families to haul out of Mumbai apartments on their own. Istiyak Bhangar Wala buys old household washing machines within 5 km of 2 Taki, Sandhurst Road and Byculla.',
@@ -758,8 +758,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Television Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential LED, LCD or older TV scrap near Byculla & Sandhurst Road within 5 km. Call +91 90291 13843.',
-    imageKey: 'scrap-television',
-    imageAlt: 'Old flat-screen residential television set prepared safely for scrap collection',
+    imageKey: 'old-television-scrap',
+    imageAlt: 'Stacked old CRT box televisions and flat-screen LED and LCD TVs',
     shortDesc: 'Non-working residential LED, LCD and older household television sets (after confirmation).',
     intro:
       'Old broken LED panels, cracked-screen smart TVs and retired boxy televisions take up cabinet space in Mumbai homes. Istiyak Bhangar Wala evaluates accepted residential television scrap within 5 km of Sandhurst Road and Byculla.',
@@ -813,8 +813,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Computer & Laptop Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential desktop CPUs, laptops, keyboards and cables near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-computer-laptop',
-    imageAlt: 'Old residential laptop, desktop CPU tower, keyboard and cables ready for scrap evaluation',
+    imageKey: 'computer-laptop-scrap',
+    imageAlt: 'Old desktop CPU towers, computer monitors, stacked laptops and keyboard',
     shortDesc: 'Old home desktop CPUs, broken laptops, keyboards, mice, printers and UPS units (confirm battery).',
     intro:
       'Unused desktop CPU towers, slow or liquid-damaged laptops, old ink printers and tangled computer accessories accumulate in study rooms. Istiyak Bhangar Wala buys residential computer and laptop scrap within 5 km of 2 Taki, Sandhurst Road and Byculla.',
@@ -869,8 +869,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Electrical Wire Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell residential PVC electrical wires, extension cords and copper cables near Sandhurst Road & Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-electrical-wire',
-    imageAlt: 'Coiled household insulated electrical wires and power cables sorted for scrap',
+    imageKey: 'electrical-wire-scrap',
+    imageAlt: 'Tangled coils of insulated household electrical wires and power cables',
     shortDesc: 'Leftover house rewiring coils, old extension cords, appliance leads and TV cables.',
     intro:
       'Flat rewiring, inverter changes and old appliance leads leave tangled coils of insulated electrical wire in home toolboxes. Istiyak Bhangar Wala buys residential copper and aluminium electrical wire scrap across Byculla and nearby neighbourhoods.',
@@ -926,8 +926,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Ceiling & Table Fan Scrap Buyer | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential ceiling fans, pedestal fans and exhaust fans near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-fan',
-    imageAlt: 'Old uninstalled Indian residential ceiling fan and table fan ready for scrap pickup',
+    imageKey: 'ceiling-fan-scrap',
+    imageAlt: 'Old dismantled residential ceiling fan motors and metal fan blades',
     shortDesc: 'Burnt or noisy ceiling fans, table fans, pedestal fans and kitchen exhaust fans.',
     intro:
       'Old ceiling fans, wobbly pedestal fans and greasy kitchen exhaust fans are among the most common household appliance scrap items in Mumbai flats. Istiyak Bhangar Wala buys residential fan scrap cleanly within 5 km of Byculla and Sandhurst Road.',
@@ -981,8 +981,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Residential Electric Motor Scrap Buyer | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old domestic water pump motors, cooler motors and household appliance motors near Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-electric-motor',
-    imageAlt: 'Old domestic residential water pump electric motor on clean concrete surface',
+    imageKey: 'electric-motor-scrap',
+    imageAlt: 'Discarded residential water pump and domestic electric motors',
     shortDesc: 'Burnt domestic water pump motors, desert cooler motors and small appliance motors.',
     intro:
       'Burnt domestic water booster motors, old air-cooler motors and heavy appliance motors contain iron casings paired with internal copper or aluminium windings. Istiyak Bhangar Wala buys residential electric motor scrap within 5 km of 2 Taki, Sandhurst Road and Byculla.',
@@ -1036,8 +1036,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Microwave Scrap Buyer in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential microwave ovens and OTG ovens near Sandhurst Road & Byculla within 5 km. Call +91 90291 13843.',
-    imageKey: 'scrap-microwave',
-    imageAlt: 'Old residential microwave oven prepared cleanly on countertop for scrap collection',
+    imageKey: 'old-microwave-scrap',
+    imageAlt: 'Stacked non-working household solo and grill microwave ovens',
     shortDesc: 'Non-working solo, grill and convection microwave ovens and small OTG ovens.',
     intro:
       'When a residential microwave oven or OTG stops heating or develops a faulty touch panel, keeping it on tight Mumbai kitchen counters wastes space. Istiyak Bhangar Wala buys old household microwaves within 5 km of Byculla and Sandhurst Road.',
@@ -1091,8 +1091,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Water Geyser Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential storage and instant water geysers near Byculla & Sandhurst Road within 5 km. Call +91 90291 13843.',
-    imageKey: 'scrap-geyser',
-    imageAlt: 'Uninstalled old residential vertical storage water geyser ready for scrap collection',
+    imageKey: 'old-geyser-scrap',
+    imageAlt: 'Discarded vertical and cylindrical household storage water geysers',
     shortDesc: 'Leaking or non-working storage geysers, instant geysers and bathroom heaters.',
     intro:
       'Leaking bathroom storage geysers and dead instant water heaters are heavy appliances often replaced during plumbing work. Istiyak Bhangar Wala buys uninstalled residential geyser scrap within 5 km of 2 Taki, Sandhurst Road and Byculla.',
@@ -1146,8 +1146,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Mixer Grinder Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential mixer grinders, juicers and kitchen appliances near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-mixer-grinder',
-    imageAlt: 'Old Indian household mixer grinder body with stainless steel jars ready for scrap sale',
+    imageKey: 'mixer-grinder-scrap',
+    imageAlt: 'Old kitchen mixer grinder motor bodies with stainless steel jars',
     shortDesc: 'Broken mixer grinders, juicer-mixers, food processors and steel mixer jars.',
     intro:
       'Every Indian kitchen accumulates an old burnt-out mixer grinder or mismatched steel mixer jars over time. Istiyak Bhangar Wala buys old residential mixer grinders and kitchen appliance scrap within 5 km of 2 Taki, Sandhurst Road and Byculla.',
@@ -1201,8 +1201,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Kitchen Utensil Scrap Buyer in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old stainless steel, brass, copper and aluminium kitchen utensils near Sandhurst Road & Byculla. Call +91 90291 13843.',
-    imageKey: 'scrap-utensils',
-    imageAlt: 'Sorted old Indian kitchen utensils including brass pots, aluminium pressure cooker and steel plates',
+    imageKey: 'old-kitchen-utensils-scrap',
+    imageAlt: 'Old aluminium pressure cookers, kadhais, pots, strainers and metal kitchen utensils',
     shortDesc: 'Old stainless steel, aluminium, brass and copper cookware, cookers and serving vessels.',
     intro:
       'Old dented pots, burnt pressure cookers, mismatched thalis and stored brassware free up valuable kitchen cabinet space when sold as scrap. Istiyak Bhangar Wala sorts and weighs residential utensil scrap by metal type across Byculla and nearby areas.',
@@ -1257,8 +1257,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Old Metal Cupboard & Almirah Scrap Buyer | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential iron and steel cupboards, almirahs and trunks near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-metal-cupboard',
-    imageAlt: 'Old Indian residential steel almirah cupboard with rusted edges ready for scrap removal',
+    imageKey: 'metal-cupboard-almirah-scrap',
+    imageAlt: 'Old rusted steel almirahs, metal cupboards and storage cabinets',
     shortDesc: 'Old household iron almirahs, steel wardrobes, office-style home cabinets and trunks.',
     intro:
       'Replacing a heavy, rusted steel almirah or old iron locker in a Mumbai flat can be tricky because of tight corridors and staircases. Istiyak Bhangar Wala buys old residential metal cupboards within 5 km of 2 Taki, Sandhurst Road and Byculla after confirming access.',
@@ -1313,8 +1313,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Sell Household Electronic Scrap in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell household electronic scrap, old chargers, routers, TVs and small gadgets near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-electronics',
-    imageAlt: 'Sorted residential electronic scrap including routers, chargers, remotes and old circuit boards',
+    imageKey: 'electronic-ewaste-scrap',
+    imageAlt: 'Discarded keyboard, monitor, printer, projector, router, UPS, circuit boards and phones',
     shortDesc: 'Old home routers, set-top boxes, DVD players, adapters, remotes and household gadgets.',
     intro:
       'Drawers in Mumbai apartments often hide broken Wi-Fi routers, old DVD players, tangled phone chargers, remotes and dead adapters. Istiyak Bhangar Wala buys accepted residential electronic scrap within 5 km of Sandhurst Road and Byculla while keeping safety and privacy first.',
@@ -1369,8 +1369,8 @@ export const SCRAP_MATERIALS: ScrapMaterial[] = [
     seoTitle: 'Mixed Household Scrap Buyer in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell mixed household bhangar during home cleaning or shifting near Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'scrap-mixed-household',
-    imageAlt: 'Mixed Indian household bhangar bundle including utensils, old fan, wires, cartons and plastics',
+    imageKey: 'mixed-household-scrap',
+    imageAlt: 'Mixed household scrap with microwave, table fan, mixer grinder, geyser, utensils and electric motor',
     shortDesc: 'Combined residential bhangar from loft cleaning, flat shifting and seasonal decluttering.',
     intro:
       'When cleaning a flat before festivals, monsoon or shifting house, you rarely have just one material—you have newspapers, old cookers, broken fans, plastic tubs and odd wires all together. Istiyak Bhangar Wala evaluates mixed household scrap within 5 km of 2 Taki, Sandhurst Road and Byculla.',

@@ -8,8 +8,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: 'Selling Old Washing Machines as Residential Scrap | Istiyak Bhangar Wala',
     seoDescription:
       'Complete guide to selling old semi-automatic, top-load or front-load washing machines as scrap in Mumbai within 5 km of Byculla.',
-    imageKey: 'blog-washing-machine',
-    imageAlt: 'Old domestic washing machine prepared cleanly for residential scrap pickup',
+    imageKey: 'washing-machine-scrap-guide',
+    imageAlt: 'Illustrative scene of discarded front-load and top-load washing machines with exposed metal drums, motor and worn panels being inspected',
     excerpt:
       'How semi-automatic, top-load and front-load washing machines are evaluated and prepared for residential scrap pickup.',
     intro:
@@ -71,8 +71,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: 'Selling Newspapers, Books & Paper Scrap in Dongri | Istiyak Bhangar Wala',
     seoDescription:
       'Guide for Dongri & Umerkhadi households selling old newspapers (raddi), books and cardboard boxes within 5 km of Sandhurst Road.',
-    imageKey: 'blog-newspaper-dongri',
-    imageAlt: 'Tied stacks of old Indian newspapers and books ready for residential pickup in Dongri',
+    imageKey: 'newspaper-scrap-in-dongri',
+    imageAlt: 'Illustrative scene of a scrap collector tying bundles of used newspapers beside stacked raddi, cardboard and a digital weighing scale',
     excerpt:
       'How Dongri and Umerkhadi residents keep old newspapers, school books and cartons dry for clean raddi weighing.',
     intro:
@@ -140,8 +140,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: '6 Common Residential Aluminium Scrap Items | Istiyak Bhangar Wala',
     seoDescription:
       'Identify six common household aluminium scrap items in Indian homes and understand how sheet, utensil and window aluminium are graded.',
-    imageKey: 'blog-aluminium-identification',
-    imageAlt: 'Residential aluminium pressure cooker, cookware and sliding window extrusions',
+    imageKey: 'aluminium-scrap-identification',
+    imageAlt: 'Illustrative scene of used aluminium window channels, discarded pots, kettle and radiator fins being inspected beside a digital weighing scale',
     excerpt:
       'Six everyday residential aluminium items found in Mumbai homes and how to keep them separate from steel.',
     intro:
@@ -204,8 +204,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: 'Household Scrap Selling Guide for Nagpada Residents | Istiyak Bhangar Wala',
     seoDescription:
       'Complete residential scrap selling guide for Nagpada and Madanpura homes near Sandhurst Road, Mumbai. Call +91 90291 13843.',
-    imageKey: 'blog-nagpada-household',
-    imageAlt: 'Household metal utensils, old fan and tied paper stacks in a Nagpada apartment',
+    imageKey: 'nagpada-household-scrap-guide',
+    imageAlt: 'Illustrative scene of a scrap buyer inspecting a metal pot beside a digital scale, table fan, mixer grinder, toaster and household utensils',
     excerpt:
       'Practical residential scrap tips for families in Nagpada and Madanpura clearing appliances, utensils and paper.',
     intro:
@@ -265,8 +265,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: '7 Things to Check in a Local Scrap Buyer Near You | Istiyak Bhangar Wala',
     seoDescription:
       'Seven practical checks when choosing a nearby residential scrap buyer or kabadi wala in Mumbai for fair weighing and honest rates.',
-    imageKey: 'blog-find-local-buyer',
-    imageAlt: 'Friendly local residential scrap buyer weighing tied household paper on digital scale',
+    imageKey: 'scrap-buyer-near-me-guide',
+    imageAlt: 'Illustrative scene of a local scrap buyer recording details on a clipboard with a homeowner beside newspapers, refrigerators, AC unit and wires',
     excerpt:
       'Seven practical things Mumbai homeowners should check before choosing a local bhangar wala or residential scrap buyer.',
     intro:
@@ -330,8 +330,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: 'Residential Scrap Selling Around Mumbai Central | Istiyak Bhangar Wala',
     seoDescription:
       'Guide for Mumbai Central and Agripada apartment residents selling old appliances, electronics, metal and raddi. Call +91 90291 13843.',
-    imageKey: 'blog-mumbai-central',
-    imageAlt: 'Sorted apartment scrap items ready for residential pickup near Mumbai Central',
+    imageKey: 'mumbai-central-scrap-guide',
+    imageAlt: 'Illustrative scene of a scrap buyer inspecting metal light fixtures beside cardboard stacks, wire coils and window frames',
     excerpt:
       'Residential scrap selling tips for multi-storey apartments and societies around Mumbai Central and Agripada.',
     intro:
@@ -391,8 +391,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: 'Electronic Scrap Selling & Data Safety Guide | Istiyak Bhangar Wala',
     seoDescription:
       'Learn how to protect personal data, handle old TVs, laptops and batteries safely, and sell residential e-waste responsibly in Mumbai.',
-    imageKey: 'blog-electronic-scrap',
-    imageAlt: 'Old household laptop, router, cables and desktop unit arranged cleanly for e-waste handover',
+    imageKey: 'electronic-scrap-selling-guide',
+    imageAlt: 'Illustrative scene of a buyer inspecting a circuit board beside discarded laptops, computer monitor, keyboard, power supplies and cables',
     excerpt:
       'How Mumbai households can erase personal data, avoid battery hazards and prepare old electronics for scrap evaluation.',
     intro:
@@ -455,8 +455,8 @@ export const BLOGS_PART_2: BlogPost[] = [
     seoTitle: '8 Factors Influencing Residential Scrap Buying Prices | Istiyak Bhangar Wala',
     seoDescription:
       'Discover eight key factors affecting residential scrap buying rates in Mumbai so you understand how metals, paper and appliances are valued.',
-    imageKey: 'blog-household-prices',
-    imageAlt: 'Digital weighing scale beside neatly sorted residential copper, steel, brass and newspaper bundles',
+    imageKey: 'understanding-household-scrap-prices',
+    imageAlt: 'Illustrative scene of a scrap buyer recording weights beside a digital scale, newspapers, fan, iron pipes, wires and an indicative category chart',
     excerpt:
       'Eight real-world factors that determine why household scrap prices change by material purity, condition and local rates.',
     intro:

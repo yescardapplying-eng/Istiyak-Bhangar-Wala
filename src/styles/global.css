@@ -456,8 +456,8 @@ li {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.96);
+  z-index: 1060;
+  background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-charcoal-subtle);
   transition: box-shadow var(--transition-base);
@@ -610,14 +610,18 @@ li {
 /* Mobile Drawer */
 .mobile-nav-drawer {
   position: fixed;
-  inset: var(--header-height) 0 0 0;
-  z-index: 999;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
   background-color: var(--color-white);
-  padding: 20px clamp(16px, 4vw, 28px) 32px;
+  padding: 20px clamp(16px, 4vw, 28px) 36px;
   overflow-y: auto;
   transform: translateY(-8px);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition:
     opacity var(--transition-base),
     transform var(--transition-base),
@@ -628,6 +632,13 @@ li {
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .mobile-nav-drawer {
+    display: none;
+  }
 }
 
 .mobile-nav-list {
@@ -729,6 +740,21 @@ li {
 .hero-media img {
   width: 100%;
   aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.hero-media--natural img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.hero-media--16x9 img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.hero-media--4x3 img {
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 

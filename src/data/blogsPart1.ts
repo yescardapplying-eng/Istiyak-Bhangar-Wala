@@ -35,8 +35,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: 'How to Sell Household Scrap in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Step-by-step guide to selling residential metal, newspapers, utensils and old appliances in Byculla East & West. Call +91 90291 13843.',
-    imageKey: 'blog-sell-scrap-byculla',
-    imageAlt: 'Sorted household scrap bundles prepared in a Byculla Mumbai apartment courtyard',
+    imageKey: 'sell-scrap-in-byculla',
+    imageAlt: 'Illustrative scene of residents sorting steel utensils, ceiling fan, electric motor, microwave, metal cupboard, cardboard and newspapers outside a Mumbai building',
     excerpt:
       'A practical step-by-step guide for Byculla East and Byculla West residents selling household scrap, old appliances and raddi.',
     intro:
@@ -110,8 +110,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: 'Residential Scrap Selling Near Sandhurst Road & 2 Taki | Istiyak Bhangar Wala',
     seoDescription:
       'Local residential scrap selling guide for Sandhurst Road and 2 Taki (Do Tanki), Mumbai. Call +91 90291 13843 for direct home scrap enquiries.',
-    imageKey: 'blog-sandhurst-road-guide',
-    imageAlt: 'Residential flat scrap sorted neatly near Sandhurst Road and 2 Taki in Mumbai',
+    imageKey: 'sandhurst-road-scrap-guide',
+    imageAlt: 'Illustrative scene of residents and collectors inspecting a ceiling fan, newspapers, utensils and microwave on a cart near an elevated Mumbai railway line',
     excerpt:
       'How residents around Sandhurst Road and 2 Taki (Do Tanki) can prepare and sell household scrap smoothly.',
     intro:
@@ -179,8 +179,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: '10 Practical Tips for Preparing Residential Scrap | Istiyak Bhangar Wala',
     seoDescription:
       '10 practical tips for Mumbai homeowners to sort, store safely and prepare household scrap before calling a local scrap buyer.',
-    imageKey: 'blog-household-selling-tips',
-    imageAlt: 'Cleanly organized household scrap categories prepared on an Indian apartment floor',
+    imageKey: 'household-scrap-selling-tips',
+    imageAlt: 'Illustrative scene of a homeowner handing tied newspapers beside cardboard, plastic bottles, fan, mixer, printer and a weighing scale',
     excerpt:
       'Ten straightforward tips to help Mumbai households sort metals, protect paper from dampness and get fair scrap weighing.',
     intro:
@@ -247,8 +247,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: 'Copper Scrap Identification & 5 Pricing Factors | Istiyak Bhangar Wala',
     seoDescription:
       'Learn how to identify household copper (tamba) scrap and the five factors affecting copper scrap prices in Mumbai. Call +91 90291 13843.',
-    imageKey: 'blog-copper-price-guide',
-    imageAlt: 'Close-up of clean residential bare copper coils, copper pipes and insulated electrical wire',
+    imageKey: 'copper-scrap-price-guide',
+    imageAlt: 'Illustrative scene of a scrap buyer inspecting used copper wire coils, copper pipes, sheets and fittings beside a digital weighing scale',
     excerpt:
       'How to spot genuine household copper (tamba) and the five key factors that influence local copper scrap buying rates.',
     intro:
@@ -316,8 +316,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: 'Household Brass (Pital) Scrap Selling Guide | Istiyak Bhangar Wala',
     seoDescription:
       'Identify common household brass items like bathroom taps, valves and utensils, and learn selling tips in Mumbai. Call +91 90291 13843.',
-    imageKey: 'blog-brass-selling-guide',
-    imageAlt: 'Old residential brass taps, valves, padlocks and brass kitchenware prepared for scrap',
+    imageKey: 'brass-scrap-selling-guide',
+    imageAlt: 'Illustrative scene of old tarnished brass taps, utensils and plumbing fittings being inspected beside a digital weighing scale',
     excerpt:
       'A practical guide to common residential brass (pital) items found in Mumbai homes and how to prepare them for sale.',
     intro:
@@ -385,8 +385,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: 'Selling Residential Iron Scrap in Mazgaon, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Guide for Mazgaon & Dockyard Road residents selling rusted iron grills, cupboards and residential loha scrap. Call +91 90291 13843.',
-    imageKey: 'blog-iron-mazgaon',
-    imageAlt: 'Residential rusted iron frames and metal cupboard scrap outside a Mazgaon Mumbai building',
+    imageKey: 'iron-scrap-in-mazgaon',
+    imageAlt: 'Illustrative street scene of rusted iron pipes, discarded metal gates, gears and old iron sheets stacked outside Mumbai buildings',
     excerpt:
       'How Mazgaon homeowners and cooperative societies handle rusted residential iron grills, cupboards and household loha scrap.',
     intro:
@@ -453,8 +453,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: 'Safe Guide to Selling Old AC Scrap in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Safe steps before selling an old window or split AC as scrap in Mumbai within 5 km of Byculla. Call +91 90291 13843.',
-    imageKey: 'blog-sell-old-ac',
-    imageAlt: 'Uninstalled residential split AC unit and outdoor condenser prepared safely for pickup',
+    imageKey: 'sell-old-ac-scrap',
+    imageAlt: 'Illustrative scene of discarded window air conditioners and split AC outdoor units loaded onto a wooden cart outside a residential building',
     excerpt:
       'Important safety steps and price considerations before selling an old split or window air conditioner in Mumbai.',
     intro:
@@ -524,8 +524,8 @@ export const BLOGS_PART_1: BlogPost[] = [
     seoTitle: '7 Considerations Before Selling an Old Refrigerator | Istiyak Bhangar Wala',
     seoDescription:
       'Seven practical safety and preparation checks before selling a broken single-door or double-door fridge as scrap in Mumbai.',
-    imageKey: 'blog-old-refrigerator',
-    imageAlt: 'Empty defrosted domestic refrigerator prepared neatly for scrap removal',
+    imageKey: 'old-refrigerator-scrap-guide',
+    imageAlt: 'Illustrative scene of a scrap collector inspecting an open rusted household refrigerator with a clipboard beside stacked old fridges',
     excerpt:
       'Seven practical checks for Mumbai households preparing an old single-door or double-door fridge for residential scrap pickup.',
     intro:

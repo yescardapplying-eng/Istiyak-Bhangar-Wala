@@ -24,8 +24,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Residential Scrap Buying in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Trusted residential scrap buying near 2 Taki, Sandhurst Road and Byculla within 5 km. Sell household metals, paper and appliances. Call +91 90291 13843.',
-    imageKey: 'service-residential-scrap',
-    imageAlt: 'Sorted Indian residential household scrap ready for evaluation on an apartment balcony',
+    imageKey: 'residential-scrap-buying',
+    imageAlt: 'Illustrative scene of residents selling used ceiling fan, motor, metal utensils and household scrap to a local collector with a handcart',
     shortDesc:
       'Direct residential scrap buying for flats, apartments and homes within 5 km of Sandhurst Road and Byculla.',
     intro:
@@ -83,8 +83,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Household Scrap Pickup Near Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Arrange household scrap pickup within 5 km of 2 Taki, Sandhurst Road, Byculla. Call +91 90291 13843 to confirm scrap rates and collection.',
-    imageKey: 'service-household-pickup',
-    imageAlt: 'Indian residential scrap collector carrying tied household newspapers and scrap crate on apartment stairs',
+    imageKey: 'household-scrap-pickup',
+    imageAlt: 'Illustrative scene of a homeowner handing cardboard and bundled newspapers to a scrap collector with a residential pickup cart',
     shortDesc:
       'Scheduled doorstep household scrap collection subject to confirmation within our 5 km Mumbai coverage area.',
     intro:
@@ -142,8 +142,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Residential Metal Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell household iron, copper, brass, aluminium and steel scrap in Byculla and Sandhurst Road. Call +91 90291 13843 for today’s metal scrap rates.',
-    imageKey: 'service-metal-scrap',
-    imageAlt: 'Sorted residential copper coils, brass taps, aluminium frames and steel utensils on stone floor',
+    imageKey: 'residential-metal-scrap-buying',
+    imageAlt: 'Illustrative scene of a scrap collector weighing household metal items, utensils, wires and appliances on a digital scale outside a home',
     shortDesc:
       'Fair sorting and weighing for household copper, brass, iron, aluminium, steel and stainless steel scrap.',
     intro:
@@ -201,8 +201,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Old Appliance Scrap Buyer in Byculla, Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old AC, refrigerator, washing machine, microwave, geyser and fan scrap in Mumbai within 5 km of Byculla. Call +91 90291 13843.',
-    imageKey: 'service-old-appliance',
-    imageAlt: 'Old residential split AC, single-door refrigerator and washing machine in a Mumbai apartment courtyard',
+    imageKey: 'old-appliance-scrap-collection',
+    imageAlt: 'Illustrative scene of discarded refrigerator, washing machine, microwave, ceiling fan, mixer grinder and geyser loaded for residential pickup',
     shortDesc:
       'Residential buying of non-working or outdated ACs, fridges, washing machines, fans, geysers and microwaves.',
     intro:
@@ -260,8 +260,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Newspaper, Cardboard & Plastic Scrap Buyer | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old newspapers, books, cardboard boxes and household plastic scrap in Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'service-paper-plastic',
-    imageAlt: 'Tied stacks of old newspapers, flattened corrugated cardboard and clean plastic buckets on a verandah',
+    imageKey: 'paper-plastic-scrap-collection',
+    imageAlt: 'Illustrative scene of scrap workers sorting tied bundles of old newspapers, flattened cardboard cartons and sacks of plastic bottles',
     shortDesc:
       'Clean buying of old newspapers (raddi), books, magazines, corrugated cardboard and household plastic items.',
     intro:
@@ -319,8 +319,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Electronic Scrap Buying Service in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Sell old residential TVs, computers, laptops, wires and household electronics within 5 km of Byculla. Call +91 90291 13843.',
-    imageKey: 'service-electronic-scrap',
-    imageAlt: 'Old desktop computer tower, laptop, power cables and router sorted on a wooden residential table',
+    imageKey: 'electronic-scrap-buying',
+    imageAlt: 'Illustrative collection of discarded computer monitors, CPU towers, printer, projector, circuit boards and cables for electronic scrap evaluation',
     shortDesc:
       'Safe evaluation of household old TVs, computers, laptops, electrical cables and small domestic electronics.',
     intro:
@@ -378,8 +378,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Housing Society Scrap Collection in Byculla | Istiyak Bhangar Wala',
     seoDescription:
       'Coordinated residential scrap buying for Mumbai cooperative housing societies within 5 km of Byculla & Sandhurst Road. Call +91 90291 13843.',
-    imageKey: 'service-housing-society',
-    imageAlt: 'Mumbai cooperative housing society courtyard with residents sorted household scrap beside digital weighing scale',
+    imageKey: 'housing-society-scrap-collection',
+    imageAlt: 'Illustrative scene of workers loading discarded metal window grills, pipes and household scrap into a pickup tempo outside a housing society',
     shortDesc:
       'Organized residential scrap collection for cooperative housing societies during clean-up drives near Byculla.',
     intro:
@@ -437,8 +437,8 @@ export const RESIDENTIAL_SERVICES: ResidentialService[] = [
     seoTitle: 'Mixed Household Scrap Buyer in Mumbai | Istiyak Bhangar Wala',
     seoDescription:
       'Sell mixed household bhangar during home cleaning or shifting near Byculla & Sandhurst Road. Call +91 90291 13843 for evaluation.',
-    imageKey: 'service-mixed-household',
-    imageAlt: 'Mixed Indian household scrap including pressure cooker, ceiling fan, magazines and wires gathered on tiled floor',
+    imageKey: 'mixed-household-scrap-collection',
+    imageAlt: 'Illustrative assortment of mixed household scrap including window grills, refrigerator, washing machine, AC, TV, newspapers, wires and utensils',
     shortDesc:
       'Convenient evaluation and sorting for mixed household bhangar from home clean-ups, renovations or shifting.',
     intro:

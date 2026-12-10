@@ -8,6 +8,7 @@ import FinalCTA from '@/components/FinalCTA.astro';
 import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '@/data/site';
 import { SCRAP_MATERIALS, type ScrapMaterial } from '@/data/materials';
 import { VERIFIED_LOCATIONS } from '@/data/locations';
+import { getGeneratedImage } from '@/utils/images';
 
 export function getStaticPaths() {
   return SCRAP_MATERIALS.map((material) => ({
@@ -31,11 +32,13 @@ const relatedMaterials = SCRAP_MATERIALS.filter((m) =>
   material.relatedSlugs.includes(m.slug)
 );
 const coveredAreas = VERIFIED_LOCATIONS.slice(0, 6);
+const materialImg = getGeneratedImage(material.imageKey);
 ---
 
 <BaseLayout
   title={material.seoTitle}
   description={material.seoDescription}
+  ogImage={materialImg?.src}
   breadcrumbs={breadcrumbs}
 >
   <Breadcrumbs items={breadcrumbs} />
@@ -63,12 +66,12 @@ const coveredAreas = VERIFIED_LOCATIONS.slice(0, 6);
         </div>
       </div>
 
-      <div class="hero-media" data-reveal="scale">
+      <div class="hero-media hero-media--4x3" data-reveal="scale">
         <VisualMedia
           imageKey={material.imageKey}
           alt={material.imageAlt}
           label={material.title}
-          widths={[480, 820]}
+          widths={[480, 800, 1024]}
           sizes="(max-width: 860px) 100vw, 48vw"
           priority={true}
         />
@@ -116,33 +119,62 @@ const coveredAreas = VERIFIED_LOCATIONS.slice(0, 6);
   </section>
 
   <section class="section section--white">
-    <div class="container grid grid-2">
-      <div data-reveal>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Explore More</span>
         <h2>Related Scrap Materials</h2>
-        <ul class="pill-list">
-          {relatedMaterials.map((rel) => (
-            <li>
-              <a href={`/scrap/${rel.slug}/`} class="pill-link">{rel.title}</a>
-            </li>
-          ))}
-          <li>
-            <a href="/scrap-prices/" class="pill-link">Scrap Prices</a>
-          </li>
-        </ul>
+      </div>
+      <div class="grid grid-4" style="margin-bottom:36px;">
+        {relatedMaterials.map((rel, idx) => (
+          <article class="card" data-reveal style={`--reveal-delay:${idx * 50}ms`}>
+            <div class="card__media">
+              <VisualMedia
+                imageKey={rel.imageKey}
+                alt={rel.imageAlt}
+                label={rel.title}
+              />
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href={`/scrap/${rel.slug}/`} style="color:inherit;">{rel.title}</a>
+              </h3>
+              <p class="card__text">{rel.shortDesc}</p>
+              <div class="card__actions">
+                <a href={`/scrap/${rel.slug}/`} class="btn btn--outline btn--sm">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
 
-      <div data-reveal style="--reveal-delay:80ms">
-        <h2>Covered Local Areas</h2>
-        <ul class="pill-list">
-          {coveredAreas.map((loc) => (
+      <div class="grid grid-2">
+        <div data-reveal>
+          <h3>Check Scrap Rates</h3>
+          <ul class="pill-list">
             <li>
-              <a href={`/service-areas/${loc.slug}/`} class="pill-link">{loc.name}</a>
+              <a href="/scrap-prices/" class="pill-link">Scrap Prices</a>
             </li>
-          ))}
-          <li>
-            <a href="/service-areas/" class="pill-link">View Areas</a>
-          </li>
-        </ul>
+            <li>
+              <a href="/what-we-buy/" class="pill-link">What We Buy</a>
+            </li>
+          </ul>
+        </div>
+
+        <div data-reveal style="--reveal-delay:80ms">
+          <h3>Covered Local Areas</h3>
+          <ul class="pill-list">
+            {coveredAreas.map((loc) => (
+              <li>
+                <a href={`/service-areas/${loc.slug}/`} class="pill-link">{loc.name}</a>
+              </li>
+            ))}
+            <li>
+              <a href="/service-areas/" class="pill-link">View Areas</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
